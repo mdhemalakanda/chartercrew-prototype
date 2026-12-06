@@ -1,0 +1,1776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:," />
+<title>CharterCrew — Complete Pilot Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f6f1e7; --bg2:#efe7d7; --surface:#fffdf8; --surface2:#faf5ea;
+  --ink:#122b36; --ink2:#3d5561; --muted:#71828a;
+  --line:#ddd2bd; --line2:#e9e1cf;
+  --navy:#0d2f3f; --navy2:#0a2531;
+  --teal:#0e7c7b; --teal-d:#0a5f5e; --teal-soft:#e2efec;
+  --brass:#b07d2b; --brass-soft:#f3e8d2;
+  --ok:#1e7d46; --ok-soft:#e2f1e6;
+  --bad:#b3362b; --bad-soft:#f8e6e2;
+  --warn:#96660f; --warn-soft:#f7ecd2;
+  --grey-soft:#eceae2;
+  --shadow:0 10px 30px rgba(13,47,63,.10);
+  --shadow-sm:0 2px 10px rgba(13,47,63,.08);
+  --r-lg:14px; --r-md:10px; --r-sm:7px;
+  --font-ui:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Spectral",Georgia,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1c24; --bg2:#0e242e; --surface:#122b36; --surface2:#16333f;
+    --ink:#eef3ee; --ink2:#b9c9cd; --muted:#8ba0a7;
+    --line:#2b4753; --line2:#23404c;
+    --navy:#081a23; --navy2:#06141b;
+    --teal:#2fa8a4; --teal-d:#5cc2bd; --teal-soft:#123a3c;
+    --brass:#d9a44e; --brass-soft:#3a2f18;
+    --ok:#5cc98a; --ok-soft:#123527;
+    --bad:#f08a7d; --bad-soft:#40201c;
+    --warn:#e3b959; --warn-soft:#3d3013;
+    --grey-soft:#1d3742;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --shadow-sm:0 2px 10px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--teal-d)}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;margin:0;color:var(--ink)}
+h1{font-size:2rem} h2{font-size:1.45rem} h3{font-size:1.12rem}
+p{margin:0}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+label{display:block;font-size:.86rem;font-weight:600;color:var(--ink2);margin-bottom:.3rem}
+input[type="text"],input[type="email"],input[type="tel"],input[type="password"],input[type="number"],input[type="date"],input[type="time"],select,textarea{
+  width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem}
+textarea{resize:vertical;min-height:5.5rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+input:disabled,select:disabled{background:var(--grey-soft);color:var(--muted)}
+.field{margin-bottom:1rem}
+.field .hint{font-size:.8rem;color:var(--muted);margin-top:.3rem;font-weight:400}
+.field .err{display:none;font-size:.82rem;color:var(--bad);margin-top:.3rem;font-weight:600}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--bad)}
+.field.invalid .err{display:block}
+.checkline{display:flex;gap:.6rem;align-items:flex-start;padding:.7rem .8rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface2);cursor:pointer;font-size:.92rem;font-weight:500;color:var(--ink)}
+.checkline input{width:1.15rem;height:1.15rem;margin-top:.15rem;flex:none;accent-color:var(--teal)}
+.checkline.invalid{border-color:var(--bad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border:1px solid transparent;border-radius:var(--r-sm);
+  padding:.55rem 1.05rem;font:inherit;font-size:.93rem;font-weight:700;cursor:pointer;text-decoration:none;min-height:2.5rem;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-d)}
+.btn-primary:disabled{background:var(--grey-soft);color:var(--muted);cursor:not-allowed}
+.btn-navy{background:var(--navy);color:#f4efe2}
+.btn-navy:hover{background:var(--navy2)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-d)}
+.btn-danger{background:var(--bad);color:#fff}
+.btn-danger:hover{filter:brightness(1.08)}
+.btn-sm{padding:.35rem .7rem;font-size:.85rem;min-height:2.25rem}
+.btn-block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.74rem;font-weight:700;letter-spacing:.02em;padding:.18rem .55rem;border-radius:999px;white-space:nowrap}
+.pill-ok{background:var(--ok-soft);color:var(--ok)}
+.pill-bad{background:var(--bad-soft);color:var(--bad)}
+.pill-warn{background:var(--warn-soft);color:var(--warn)}
+.pill-teal{background:var(--teal-soft);color:var(--teal-d)}
+.pill-grey{background:var(--grey-soft);color:var(--ink2)}
+.pill-brass{background:var(--brass-soft);color:var(--brass)}
+.card{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.muted{color:var(--muted)} .small{font-size:.85rem} .tiny{font-size:.78rem}
+strong{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th{text-align:left;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:.55rem .7rem;border-bottom:2px solid var(--line)}
+td{padding:.6rem .7rem;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.tablewrap{overflow-x:auto}
+/* Phones: wide tables reflow into stacked rows instead of scrolling sideways */
+@media (max-width:640px){
+  .tablewrap{overflow-x:visible}
+  .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}
+  .tablewrap thead{display:none}
+  .tablewrap tr{padding:.55rem 0;border-bottom:1px solid var(--line)}
+  .tablewrap tr:last-child{border-bottom:none}
+  .tablewrap td{border-bottom:none;padding:.14rem 0}
+}
+/* ---------- Shell ---------- */
+.topbar{background:var(--navy);color:#e9e2cf;position:sticky;top:0;z-index:60;box-shadow:var(--shadow-sm)}
+.topbar-in{max-width:1240px;margin:0 auto;padding:.5rem 1rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:.01em}
+.brand span{color:#7fd1c8}
+.topnav{display:flex;gap:.15rem;flex-wrap:wrap;margin-left:auto}
+.topnav a{color:#cfd8d2;text-decoration:none;font-size:.86rem;font-weight:600;padding:.5rem .6rem;border-radius:6px;min-height:2.25rem;display:inline-flex;align-items:center}
+.topnav a:hover{background:rgba(255,255,255,.09);color:#fff}
+.topnav a.active{background:rgba(255,255,255,.14);color:#fff}
+.rolebar{background:var(--navy2);color:#b9c9cd}
+.rolebar-in{max-width:1240px;margin:0 auto;padding:.45rem 1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.83rem}
+.rolebar .lbl{font-weight:700;color:#e9e2cf;letter-spacing:.04em;text-transform:uppercase;font-size:.72rem}
+.rolechip{border:1px solid #33525f;background:transparent;color:#cfd8d2;border-radius:999px;padding:.3rem .75rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;min-height:2.1rem}
+.rolechip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.rolebar .who{margin-left:auto;color:#9fb4ba}
+.wrap{max-width:1240px;margin:0 auto;padding:1.4rem 1rem 4rem}
+.footbar{border-top:1px solid var(--line);background:var(--surface2)}
+.footbar-in{max-width:1240px;margin:0 auto;padding:1.2rem 1rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:.83rem;color:var(--muted)}
+.notice{border:1px solid var(--line);border-left:4px solid var(--brass);background:var(--brass-soft);border-radius:var(--r-md);padding:.8rem 1rem;font-size:.9rem;margin-bottom:1.2rem}
+.notice.teal{border-left-color:var(--teal);background:var(--teal-soft)}
+.notice.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.notice.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+/* ---------- Home ---------- */
+.hero-band{border-radius:var(--r-lg);overflow:hidden;position:relative;box-shadow:var(--shadow);margin-bottom:1.4rem}
+.hero-band img{width:100%;height:300px;object-fit:cover}
+.hero-cap{position:absolute;inset:auto 0 0 0;padding:2.6rem 1.4rem 1.2rem;background:linear-gradient(transparent,rgba(6,25,34,.82));color:#fff}
+.hero-cap h1{color:#fff;font-size:2.1rem}
+.hero-cap p{color:#d7e2dd;max-width:640px}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.6rem}
+.jcard{padding:1.1rem 1.15rem;text-decoration:none;color:var(--ink);display:block}
+.jcard:hover{border-color:var(--teal)}
+.jcard h3{margin-bottom:.35rem}
+.jcard .tag{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d)}
+.screenlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.screenmod{padding:1rem 1.1rem}
+.screenmod h3{margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.screenmod ul{list-style:none;margin:0;padding:0}
+.screenmod li{border-top:1px solid var(--line2)}
+.screenmod li:first-child{border-top:none}
+.screenmod a{display:flex;justify-content:space-between;gap:.6rem;padding:.5rem .1rem;text-decoration:none;color:var(--ink);font-size:.92rem;min-height:2.25rem;align-items:center}
+.screenmod a:hover{color:var(--teal-d)}
+.screenmod a .fid{color:var(--muted);font-size:.78rem;font-weight:700;white-space:nowrap}
+/* ---------- Tracker ---------- */
+.tracker{display:flex;gap:0;margin:0 0 1.4rem;padding:0;list-style:none;flex-wrap:wrap}
+.tracker li{flex:1;min-width:130px;display:flex;align-items:flex-start;gap:.55rem;padding:.7rem .8rem;background:var(--surface);border:1px solid var(--line2);border-left:none}
+.tracker li:first-child{border-left:1px solid var(--line2);border-radius:var(--r-md) 0 0 var(--r-md)}
+.tracker li:last-child{border-radius:0 var(--r-md) var(--r-md) 0}
+.tracker .n{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--grey-soft);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+.tracker li.done .n{background:var(--ok);color:#fff}
+.tracker li.now{border-color:var(--teal);background:var(--teal-soft)}
+.tracker li.now .n{background:var(--teal);color:#fff}
+.tracker .t{font-weight:700;font-size:.88rem;line-height:1.25}
+.tracker .s{font-size:.76rem;color:var(--muted)}
+@media (max-width:640px){.tracker li{min-width:46%;border-left:1px solid var(--line2);margin-bottom:.4rem;border-radius:var(--r-md)}}
+/* ---------- Vessel page ---------- */
+.vessel-head{display:grid;grid-template-columns:1.5fr 1fr;gap:1.2rem;margin-bottom:1.2rem}
+@media (max-width:860px){.vessel-head{grid-template-columns:1fr}}
+.gallery-main{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.gallery-main img{width:100%;height:340px;object-fit:cover}
+.gallery-thumbs{display:flex;gap:.5rem;margin-top:.5rem}
+.gallery-thumbs button{border:2px solid transparent;border-radius:8px;padding:0;overflow:hidden;cursor:pointer;background:none;flex:1;min-height:0}
+.gallery-thumbs button.on{border-color:var(--teal)}
+.gallery-thumbs img{width:100%;height:64px;object-fit:cover}
+.specgrid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem .9rem;font-size:.92rem}
+.specgrid dt{color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.specgrid dd{margin:0;font-weight:600}
+.bookbar{padding:1rem 1.1rem;margin-bottom:1.2rem}
+.bookbar .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.vlayout{display:grid;grid-template-columns:1fr 340px;gap:1.2rem;align-items:start}
+@media (max-width:920px){.vlayout{grid-template-columns:1fr}}
+.crewcard{display:flex;gap:1rem;padding:1rem;margin-bottom:.9rem;align-items:flex-start}
+.crewcard img{width:96px;height:96px;object-fit:cover;border-radius:var(--r-md);flex:none}
+.crewcard .grow{flex:1;min-width:0}
+.crewcard h3{font-size:1.15rem}
+.crewcard.unavail{opacity:.62;background:var(--surface2)}
+.crewcard.unavail img{filter:grayscale(.85)}
+.crewcard .meta{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.86rem;color:var(--ink2);margin:.25rem 0}
+.tickbox{flex:none;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.tickbox input{width:1.5rem;height:1.5rem;accent-color:var(--teal);cursor:pointer}
+.tickbox input:disabled{cursor:not-allowed}
+.tickbox .tl{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.unav-note{margin-top:.45rem;font-size:.86rem;color:var(--bad);font-weight:600}
+.unav-note .next{color:var(--ink2);font-weight:500}
+.quickview{margin-top:.6rem;border-top:1px dashed var(--line);padding-top:.6rem;font-size:.9rem;color:var(--ink2)}
+.panel{position:sticky;top:5.2rem;padding:1.1rem;max-height:calc(100vh - 6rem);overflow:auto}
+.panel h3{margin-bottom:.6rem}
+.panel .row{display:flex;justify-content:space-between;gap:.8rem;padding:.35rem 0;font-size:.93rem}
+.panel .row.total{border-top:2px solid var(--line);margin-top:.5rem;padding-top:.6rem;font-size:1.08rem;font-weight:800}
+.gratuity{font-size:.84rem;color:var(--ink2);background:var(--brass-soft);border-radius:var(--r-sm);padding:.55rem .7rem;margin:.55rem 0 .8rem}
+.mobilebar{display:none}
+@media (max-width:920px){
+  .panel{position:static;max-height:none}
+  .mobilebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--navy);color:#fff;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));align-items:center;gap:.8rem;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+  .mobilebar .tot{font-weight:800;font-size:1.05rem}
+  .mobilebar .sub{font-size:.75rem;color:#b9c9cd}
+  body.has-mobilebar .wrap{padding-bottom:6.5rem}
+}
+/* ---------- Forms / dashboards ---------- */
+.dash{display:grid;grid-template-columns:230px 1fr;gap:1.2rem;align-items:start}
+@media (max-width:820px){.dash{grid-template-columns:1fr}}
+.sidenav{padding:.7rem;position:sticky;top:5.2rem}
+@media (max-width:820px){.sidenav{position:static}}
+.sidenav a{display:block;padding:.55rem .7rem;border-radius:7px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;min-height:2.4rem}
+.sidenav a:hover{background:var(--surface2)}
+.sidenav a.on{background:var(--teal-soft);color:var(--teal-d)}
+.sidenav .who{padding:.5rem .7rem .8rem;border-bottom:1px solid var(--line2);margin-bottom:.5rem}
+.formcard{padding:1.3rem}
+.formcard h2{margin-bottom:.2rem}
+.formcard .sub{color:var(--muted);font-size:.92rem;margin-bottom:1.1rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+@media (max-width:640px){.frow{grid-template-columns:1fr}}
+.slugrow{display:flex;gap:.5rem}
+.slugrow input{flex:1}
+.slugmsg{font-size:.85rem;margin-top:.35rem;font-weight:600;min-height:1.2em}
+.slugmsg.ok{color:var(--ok)} .slugmsg.bad{color:var(--bad)}
+.photolist{display:flex;flex-direction:column;gap:.6rem}
+.photorow{display:flex;gap:.8rem;align-items:center;border:1px solid var(--line2);border-radius:var(--r-md);padding:.5rem;background:var(--surface2)}
+.photorow img{width:84px;height:56px;object-fit:cover;border-radius:6px;flex:none}
+.photorow input{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:6px;width:2.25rem;height:2.25rem;cursor:pointer;font-size:1rem;color:var(--ink)}
+.weekgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.7rem}
+.weekday{border:1px solid var(--line2);border-radius:var(--r-md);padding:.6rem .7rem;background:var(--surface2)}
+.weekday .wd{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:.4rem}
+.weekday .times{display:flex;gap:.4rem;align-items:center}
+.weekday .times input{padding:.35rem .4rem}
+.switch{position:relative;width:2.6rem;height:1.5rem;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer}
+.switch .tr{position:absolute;inset:0;background:var(--grey-soft);border-radius:999px;pointer-events:none;transition:background .15s}
+.switch .tr::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:left .15s}
+.switch input:checked + .tr{background:var(--teal)}
+.switch input:checked + .tr::after{left:1.3rem}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.9rem;margin-bottom:1.2rem}
+.stat{padding:1rem 1.1rem}
+.stat .num{font-family:var(--font-display);font-size:1.9rem;font-weight:700}
+.stat .cap{font-size:.8rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+/* ---------- Email / inbox ---------- */
+.inbox{display:grid;grid-template-columns:340px 1fr;gap:1.1rem;align-items:start}
+@media (max-width:860px){.inbox{grid-template-columns:1fr}}
+.maillist{padding:.4rem}
+.maillist a{display:block;padding:.7rem .8rem;border-radius:8px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line2)}
+.maillist a:hover{background:var(--surface2)}
+.maillist a.on{background:var(--teal-soft)}
+.maillist .subj{font-weight:700;font-size:.92rem}
+.maillist .from{font-size:.8rem;color:var(--muted)}
+.mailview{padding:1.3rem}
+.mailbody{font-size:.95rem;color:var(--ink2)}
+.mailbody p{margin-bottom:.7rem}
+.mailbtns{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+/* ---------- Agreement / PDF ---------- */
+.pdfsheet{background:#fff;color:#1c2b33;max-width:820px;margin:0 auto;padding:3rem 3.2rem;box-shadow:var(--shadow);border:1px solid var(--line);position:relative;font-size:.95rem}
+@media (prefers-color-scheme: dark){.pdfsheet{background:#fdfcf7}}
+.pdfsheet h1{color:#122b36;font-size:1.6rem;text-align:center}
+.pdfsheet h2{color:#122b36;font-size:1.1rem;margin:1.3rem 0 .4rem}
+.pdfsheet p{margin-bottom:.6rem;color:#33454f}
+.pdfsheet table{color:#1c2b33}
+.pdfsheet th{color:#5a6d75;border-color:#c9cfc9}
+.pdfsheet td{border-color:#e3e0d2}
+.watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.watermark span{font-family:var(--font-display);font-size:5.2rem;font-weight:700;color:rgba(179,54,43,.13);transform:rotate(-24deg);letter-spacing:.1em;white-space:nowrap}
+.sigline{border-bottom:1.5px solid #44545c;height:2.2rem;margin-top:1.4rem}
+.sigcap{font-size:.78rem;color:#5a6d75;margin-top:.25rem}
+@media print{
+  body{background:#fff} .topbar,.rolebar,.footbar,.noprint{display:none!important}
+  .wrap{padding:0;max-width:none} .pdfsheet{box-shadow:none;border:none}
+}
+/* ---------- Misc ---------- */
+.kv{display:grid;grid-template-columns:170px 1fr;gap:.35rem .9rem;font-size:.93rem}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:flex;gap:.7rem;padding:.5rem 0;border-bottom:1px solid var(--line2);font-size:.9rem}
+.timeline li:last-child{border-bottom:none}
+.timeline .dot{flex:none;width:.65rem;height:.65rem;border-radius:50%;background:var(--teal);margin-top:.4rem}
+.timeline .when{color:var(--muted);font-size:.8rem;white-space:nowrap;margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.center-narrow{max-width:520px;margin:2rem auto}
+.center-narrow .formcard{padding:1.6rem}
+.divider{border:none;border-top:1px solid var(--line);margin:1.2rem 0}
+.toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:.7rem 1.1rem;border-radius:9px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:all .25s;z-index:99;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{padding:1.6rem;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#/">Charter<span>Crew</span></a>
+    <nav class="topnav" id="topnav">
+      <a href="#/" data-nav="home">Prototype home</a>
+      <a href="#/vessel" data-nav="vessel">Vessel Page</a>
+      <a href="#/inbox" data-nav="inbox">Email inbox <span id="mailcount" class="pill pill-brass" style="margin-left:.2rem">0</span></a>
+      <a href="#/login" data-nav="login" id="loginlink">Sign in</a>
+    </nav>
+  </div>
+  <div class="rolebar">
+    <div class="rolebar-in">
+      <span class="lbl">View as</span>
+      <button class="rolechip" data-role="guest">Guest (no account)</button>
+      <button class="rolechip" data-role="owner">Boat owner</button>
+      <button class="rolechip" data-role="crew">Crew member</button>
+      <button class="rolechip" data-role="admin">Admin</button>
+      <span class="who" id="whoami"></span>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+<footer class="footbar">
+  <div class="footbar-in">
+    <span><strong>CharterCrew pilot prototype</strong> — front-end only, sample data, in-memory state. Nothing here takes payment.</span>
+    <span style="margin-left:auto">Pilot test site · noindex, nofollow (A-6)</span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* =====================================================================
+   CharterCrew pilot — front-end prototype. In-memory state only.
+   ===================================================================== */
+const $  = (s, r) => (r||document).querySelector(s);
+const $$ = (s, r) => Array.from((r||document).querySelectorAll(s));
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = cents => "$" + (cents/100).toLocaleString("en-US",{minimumFractionDigits:0, maximumFractionDigits: (cents%100?2:0)});
+const pad2 = n => String(n).padStart(2,"0");
+const GRATUITY_TEXT = "Gratuity for the crew is not included in the total above and is never charged through CharterCrew. If you would like to thank your crew, please tip them directly on the day of your charter.";
+const AGREEMENT_VERSION = "v1.0 (pilot, pending maritime counsel review)";
+const TERMS_WORDING = "I agree to the CharterCrew pilot terms: this is a crew-matching introduction only; no payment is taken by CharterCrew; the charter itself is arranged directly with the boat owner and crew.";
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 3400); }
+function fmtDate(iso){ if(!iso) return "—"; const [y,m,d]=iso.split("-").map(Number); const dt=new Date(y,m-1,d); return DAYS[dt.getDay()]+" "+d+" "+MONTHS[m-1]+" "+y; }
+function fmtDateShort(iso){ if(!iso) return "—"; const [y,m,d]=iso.split("-").map(Number); const dt=new Date(y,m-1,d); return DAYS[dt.getDay()].slice(0,3)+" "+d+" "+MONTHS[m-1].slice(0,3)+" "+y; }
+function fmtTime(mins){ let h=Math.floor(mins/60), m=mins%60; const ap = h>=12?"PM":"AM"; h=h%12; if(h===0)h=12; return h+":"+pad2(m)+" "+ap; }
+function parseDate(iso){ const [y,m,d]=iso.split("-").map(Number); return new Date(y,m-1,d); }
+function isoOf(dt){ return dt.getFullYear()+"-"+pad2(dt.getMonth()+1)+"-"+pad2(dt.getDate()); }
+function addDays(iso,n){ const dt=parseDate(iso); dt.setDate(dt.getDate()+n); return isoOf(dt); }
+function overlaps(aS,aE,bS,bE){ return aS < bE && bS < aE; }
+
+/* ------------------------- Sample data ------------------------- */
+const RESERVED = ["admin","login","logout","register","signup","sign-up","support","help","api","www","chartercrew","boat","boats","crew","captain","stewardess","vessel","account","settings","mail","blog","about","contact","terms","privacy","home","index","wp-admin","dashboard","profile","book","booking","status","reply","inbox"];
+const TAKEN_SLUGS = ["azure-dream","marcus-r","dana-w","sofia-l","priya-n","grif-h","tiff-h","captain-jack"];
+
+const DB = {
+  settings: { replyLimitHours: 24, replyLimitNearHours: 6, crewCapDefault: 10, reservedWords: RESERVED.slice() },
+  session: { role: "guest", userId: null },
+  users: [
+    { id:"u-owner", role:"owner", name:"Grif H.", legalName:"Grif Harrow", email:"grif@chartercrew.test", publicName:"Grif H." },
+    { id:"u-admin", role:"admin", name:"Tiff H.", legalName:"Tiff Harrow", email:"tiff@chartercrew.test", publicName:"Tiff H." },
+    { id:"u-marcus", role:"crew", name:"Marcus R.", email:"marcus@chartercrew.test" },
+    { id:"u-sofia", role:"crew", name:"Sofia L.", email:"sofia@chartercrew.test" }
+  ],
+  boats: [
+    { id:"boat-1", slug:"azure-dream", ownerId:"u-owner", status:"published",
+      name:"Azure Dream", builder:"Galeon", model:"500 Fly", year:2021, lengthFt:53, type:"Motor yacht",
+      capacity:12, cabins:3, heads:2,
+      description:"A bright, easy-going flybridge yacht for days on the Intracoastal and out to the sandbar. Shaded cockpit, big flybridge for the whole group, a proper swim platform and a saloon that stays cool all afternoon. Azure Dream is run by her owner and crewed by independent local captains and stewardesses you choose yourself on this page.",
+      marina:"Bahia Mar Yachting Center", city:"Fort Lauderdale", state:"FL",
+      pickup:"Bahia Mar Yachting Center, Dock C, 801 Seabreeze Blvd, Fort Lauderdale, FL",
+      minHours:3, maxHours:8, earliestStart:480, latestFinish:1200, stewardessLimit:2, crewCap:10,
+      standardsCaptain:"Captains on Azure Dream hold a current USCG licence appropriate to the vessel, carry their own liability cover and complete a familiarisation trip before their first charter.",
+      standardsStewardess:"Stewardesses on Azure Dream have hospitality or yachting experience, hold a valid food-handler card and are briefed on the boat's safety equipment before every charter.",
+      rules:["No smoking anywhere on board, including the swim platform.","No red wine or dark spirits on the light upholstery, please.","Children under 12 must wear a life jacket while underway — we carry all sizes.","Please arrive 20 minutes before your start time for the safety briefing.","No pets on this boat."],
+      photos:[
+        { src:"assets/boat-hero.webp", caption:"Azure Dream at her home dock, Bahia Mar" },
+        { src:"assets/boat-deck.webp", caption:"Flybridge seating and helm" },
+        { src:"assets/boat-interior.webp", caption:"Saloon and galley" },
+        { src:"assets/boat-stern.webp", caption:"Cockpit and swim platform at sunset" }
+      ] }
+  ],
+  crew: [
+    { id:"c-marcus", userId:"u-marcus", slug:"marcus-r", role:"captain", legalName:"Marcus Reid", firstName:"Marcus", lastInitial:"R",
+      phone:"(954) 555-0142", email:"marcus@chartercrew.test", city:"Fort Lauderdale", state:"FL", photo:"assets/crew-marcus.webp",
+      bio:"Twenty-two years on South Florida water, from dive boats off Key Largo to private yachts up and down the Intracoastal. Calm, safety-first and happy to teach guests the ropes — or leave you in peace on the flybridge.",
+      languages:["English","Spanish"], years:22, strengths:"Sandbar days, sunset cruises, first-time guests, fishing add-ons",
+      largestBoat:"78 ft motor yacht", largestGroup:"12 guests",
+      licenceType:"USCG Master 100 Ton", licenceExpiry:"2028-03-31", licenceVerified:true,
+      rateCents:9500, minHours:4, lastOnlineMins:12, status:"complete",
+      weekly:{0:{on:true,start:480,end:1200},1:{on:true,start:480,end:1200},2:{on:true,start:480,end:1200},3:{on:true,start:480,end:1200},4:{on:true,start:480,end:1200},5:{on:true,start:480,end:1200},6:{on:true,start:480,end:1200}},
+      timeOff:[ { id:"to-m1", date:"2026-12-25", start:0, end:1440, note:"Christmas Day" } ] },
+    { id:"c-dana", userId:"u-dana", slug:"dana-w", role:"captain", legalName:"Dana Whitfield", firstName:"Dana", lastInitial:"W",
+      phone:"(954) 555-0117", email:"dana@chartercrew.test", city:"Pompano Beach", state:"FL", photo:"assets/crew-dana.webp",
+      bio:"Former sailing instructor who moved to power yachts a decade ago. Dana knows every anchorage between Boca Raton and Miami and specialises in relaxed family charters and confident handling in busy weekend traffic.",
+      languages:["English"], years:11, strengths:"Family charters, anchoring and swimming stops, local knowledge",
+      largestBoat:"62 ft motor yacht", largestGroup:"10 guests",
+      licenceType:"USCG Master 50 Ton", licenceExpiry:"2027-08-14", licenceVerified:true,
+      rateCents:8500, minHours:3, lastOnlineMins:125, status:"complete",
+      weekly:{0:{on:true,start:540,end:1140},1:{on:false,start:540,end:1140},2:{on:false,start:540,end:1140},3:{on:true,start:540,end:1140},4:{on:true,start:540,end:1140},5:{on:true,start:540,end:1140},6:{on:true,start:540,end:1140}},
+      timeOff:[ { id:"to-d1", date:"2026-12-20", start:900, end:1140, note:"Family commitment" } ] },
+    { id:"c-sofia", userId:"u-sofia", slug:"sofia-l", role:"stewardess", legalName:"Sofia Laurent", firstName:"Sofia", lastInitial:"L",
+      phone:"(305) 555-0163", email:"sofia@chartercrew.test", city:"Fort Lauderdale", state:"FL", photo:"assets/crew-sofia.webp",
+      bio:"Hospitality-trained stewardess with six seasons on charter yachts in Florida and the Bahamas. Sofia looks after drinks, snacks, towels, music and the hundred small things that make a day on the water feel effortless.",
+      languages:["English","French","Italian"], years:6, strengths:"Cocktails and canapés, birthdays and celebrations, children",
+      largestBoat:"—", largestGroup:"12 guests",
+      licenceType:"", licenceExpiry:"", licenceVerified:false,
+      rateCents:4500, minHours:4, lastOnlineMins:34, status:"complete",
+      weekly:{0:{on:true,start:480,end:1200},1:{on:true,start:480,end:1200},2:{on:true,start:480,end:1200},3:{on:true,start:480,end:1200},4:{on:true,start:480,end:1200},5:{on:true,start:480,end:1200},6:{on:true,start:480,end:1200}},
+      timeOff:[ { id:"to-s1", date:"2026-12-20", start:540, end:780, note:"Morning off — back from 1:00 PM" } ] },
+    { id:"c-priya", userId:null, slug:"priya-n", role:"stewardess", legalName:"Priya Nair", firstName:"Priya", lastInitial:"N",
+      phone:"(954) 555-0190", email:"priya@chartercrew.test", city:"Hollywood", state:"FL", photo:"assets/crew-priya.webp",
+      bio:"Priya spent five years in boutique hotel service before coming to yachts, and it shows: spotless presentation, a memory for how every guest takes their coffee, and a calm way with nervous first-time swimmers.",
+      languages:["English","Hindi","Malayalam"], years:4, strengths:"Detail and presentation, dietary requirements, photography for guests",
+      largestBoat:"—", largestGroup:"12 guests",
+      licenceType:"", licenceExpiry:"", licenceVerified:false,
+      rateCents:4000, minHours:3, lastOnlineMins:2880, status:"complete",
+      weekly:{0:{on:false,start:480,end:1200},1:{on:true,start:480,end:1200},2:{on:true,start:480,end:1200},3:{on:true,start:480,end:1200},4:{on:true,start:480,end:1200},5:{on:true,start:480,end:1200},6:{on:true,start:480,end:1200}},
+      timeOff:[] }
+  ],
+  boatCrew: [
+    { boatId:"boat-1", crewId:"c-marcus", role:"captain", status:"complete", invitedAt:"2026-11-28", completedAt:"2026-11-30" },
+    { boatId:"boat-1", crewId:"c-dana", role:"captain", status:"complete", invitedAt:"2026-11-28", completedAt:"2026-12-01" },
+    { boatId:"boat-1", crewId:"c-sofia", role:"stewardess", status:"complete", invitedAt:"2026-11-28", completedAt:"2026-11-29" },
+    { boatId:"boat-1", crewId:"c-priya", role:"stewardess", status:"complete", invitedAt:"2026-11-29", completedAt:"2026-12-02" },
+    { boatId:"boat-1", crewId:"c-tom", role:"captain", status:"invited", invitedAt:"2026-12-03", completedAt:null }
+  ],
+  pendingInvites: [
+    { id:"inv-tom", token:"inv-tom-7f3a", crewId:"c-tom", role:"captain", name:"Tom Herrera", email:"tom@chartercrew.test", phone:"(954) 555-0126", boatId:"boat-1", used:false }
+  ],
+  charters: [],
+  emails: [],
+  seq: { charter: 1000, email: 1, token: 1, event: 1 }
+};
+
+function boatById(id){ return DB.boats.find(b=>b.id===id); }
+function boatBySlug(slug){ return DB.boats.find(b=>b.slug===slug); }
+function crewById(id){ return DB.crew.find(c=>c.id===id); }
+function crewBySlug(slug){ return DB.crew.find(c=>c.slug===slug); }
+function publicName(c){ return c.firstName + " " + c.lastInitial + "."; }
+function boatCrewList(boatId){ return DB.boatCrew.filter(bc=>bc.boatId===boatId && bc.status!=="removed"); }
+function boatCrewProfiles(boatId){ return boatCrewList(boatId).filter(bc=>bc.status==="complete").map(bc=>crewById(bc.crewId)).filter(Boolean); }
+function feeFor(crew, hours){ return crew.rateCents * Math.max(hours, crew.minHours); }
+function lastOnlineText(mins){ if(mins<60) return "Online "+mins+" min ago"; if(mins<1440) return "Online "+Math.round(mins/60)+" h ago"; return "Online "+Math.round(mins/1440)+" d ago"; }
+
+/* ------------------- Availability engine (E) -------------------
+   In the real build this runs on the server for the exact interval:
+   weekly hours + time-off blocks + holds + bookings. Here the same
+   rules run against the in-memory data, re-run on every change. */
+function availabilityFor(crew, dateIso, start, hours, ignoreCharterId){
+  const end = start + hours*60;
+  const dow = parseDate(dateIso).getDay();
+  const wk = crew.weekly[dow];
+  if(!wk || !wk.on) return { available:false, code:"not-scheduled", reason:"Not scheduled on "+DAYS[dow]+"s", nextFree: nextFreeDay(crew, dateIso, start, hours, ignoreCharterId) };
+  if(start < wk.start || end > wk.end) return { available:false, code:"outside-hours", reason:"Outside "+crew.firstName+"'s working hours that day ("+fmtTime(wk.start)+" – "+fmtTime(wk.end)+")", nextFree: nextFreeDay(crew, dateIso, start, hours, ignoreCharterId) };
+  for(const b of crew.timeOff){
+    if(b.date===dateIso && overlaps(start,end,b.start,b.end))
+      return { available:false, code:"time-off", reason:"Time off booked that day", nextFree: nextFreeDay(crew, dateIso, start, hours, ignoreCharterId) };
+  }
+  for(const ch of DB.charters){
+    if(ignoreCharterId && ch.id===ignoreCharterId) continue;
+    if(ch.date!==dateIso || ch.status==="cancelled") continue;
+    const cc = ch.crew.find(x=>x.crewId===crew.id);
+    if(!cc) continue;
+    if(cc.status==="waiting" && overlaps(start,end,ch.start,ch.start+ch.hours*60))
+      return { available:false, code:"on-hold", reason:"On hold for another charter at this time", nextFree: nextFreeDay(crew, dateIso, start, hours, ignoreCharterId) };
+    if(cc.status==="accepted" && ch.status==="confirmed" && overlaps(start,end,ch.start,ch.start+ch.hours*60))
+      return { available:false, code:"booked", reason:"Already booked for a charter at this time", nextFree: nextFreeDay(crew, dateIso, start, hours, ignoreCharterId) };
+  }
+  return { available:true, code:"ok", reason:"", nextFree:null };
+}
+function nextFreeDay(crew, fromIso, start, hours, ignoreCharterId){
+  for(let i=1;i<=21;i++){
+    const d = addDays(fromIso, i);
+    const dow = parseDate(d).getDay();
+    const wk = crew.weekly[dow];
+    if(!wk || !wk.on) continue;
+    const s = Math.max(start, wk.start);
+    if(s + hours*60 > wk.end) continue;
+    let blocked = false;
+    for(const b of crew.timeOff){ if(b.date===d && overlaps(s, s+hours*60, b.start, b.end)) { blocked=true; break; } }
+    if(blocked) continue;
+    for(const ch of DB.charters){
+      if(ignoreCharterId && ch.id===ignoreCharterId) continue;
+      if(ch.date!==d || ch.status==="cancelled") continue;
+      const cc = ch.crew.find(x=>x.crewId===crew.id);
+      if(cc && (cc.status==="waiting" || (cc.status==="accepted" && ch.status==="confirmed")) && overlaps(s, s+hours*60, ch.start, ch.start+ch.hours*60)) { blocked=true; break; }
+    }
+    if(!blocked) return d;
+  }
+  return null;
+}
+
+/* ------------------- Email + events (in-app log) ------------------- */
+function sendEmail(to, type, subject, bodyHtml, charterId, links){
+  const mail = { id:"mail-"+(DB.seq.email++), to, type, subject, bodyHtml, charterId: charterId||null, links: links||[], sentAt:"4 Dec 2026, 9:41 AM ET", status:"sent", read:false };
+  DB.emails.unshift(mail);
+  updateMailBadge();
+  return mail;
+}
+function logEvent(charterId, type, actor, detail){
+  const ch = DB.charters.find(c=>c.id===charterId);
+  if(ch) ch.events.push({ id:"ev-"+(DB.seq.event++), type, actor, detail, at:"4 Dec 2026, 9:41 AM ET" });
+}
+function updateMailBadge(){ const el=$("#mailcount"); if(el) el.textContent = DB.emails.filter(m=>!m.read).length; }
+
+/* ------------------- Slug validation (B-8 / D-9) ------------------- */
+function validateSlug(raw){
+  const slug = (raw||"").trim().toLowerCase();
+  if(slug.length < 3) return { ok:false, slug, msg:"Too short — addresses need at least 3 characters." };
+  if(slug.length > 40) return { ok:false, slug, msg:"Too long — addresses can be at most 40 characters." };
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return { ok:false, slug, msg:"Use only letters, numbers and single hyphens (no spaces, no leading, trailing or double hyphens)." };
+  if(DB.settings.reservedWords.includes(slug)) return { ok:false, slug, msg:"“"+slug+"” is a reserved word and cannot be used as an address." };
+  if(TAKEN_SLUGS.includes(slug)) return { ok:false, slug, msg:"That address is already taken. Try another." };
+  return { ok:true, slug, msg:"chartercrew.com/"+slug+" is available." };
+}
+function slugFieldHTML(id, current){
+  return '<div class="field"><label for="'+id+'">Page address</label>'+
+    '<div class="slugrow"><span style="align-self:center;color:var(--muted);font-size:.9rem">chartercrew.com/</span>'+
+    '<input type="text" id="'+id+'" value="'+esc(current||"")+'" autocomplete="off" spellcheck="false" />'+
+    '<button type="button" class="btn btn-ghost" data-slugcheck="'+id+'">Check</button></div>'+
+    '<div class="slugmsg" id="'+id+'-msg"></div>'+
+    '<p class="hint">3–40 characters: letters, numbers and single hyphens. Checked again when you save.</p></div>';
+}
+function wireSlugChecks(root){
+  $$("[data-slugcheck]", root).forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const input = $("#"+btn.getAttribute("data-slugcheck"));
+      const msg = $("#"+btn.getAttribute("data-slugcheck")+"-msg");
+      const r = validateSlug(input.value);
+      input.value = r.slug;
+      msg.textContent = (r.ok?"✓ ":"✕ ") + r.msg;
+      msg.className = "slugmsg " + (r.ok?"ok":"bad");
+    });
+  });
+}
+</script>
+<script>
+/* ============================ Router / shell ============================ */
+const app = $("#app");
+let route = { path:"/", params:new URLSearchParams() };
+function go(hash){ if(location.hash === hash) render(); else location.hash = hash; }
+window.addEventListener("hashchange", function(){ render(); });
+function parseRoute(){
+  const raw = location.hash.replace(/^#/, "") || "/";
+  const [path, qs] = raw.split("?");
+  return { path: path || "/", params: new URLSearchParams(qs||"") };
+}
+function setRole(role, silent){
+  DB.session.role = role;
+  if(role==="owner") DB.session.userId = "u-owner";
+  else if(role==="admin") DB.session.userId = "u-admin";
+  else if(role==="crew") DB.session.userId = "u-sofia";
+  else DB.session.userId = null;
+  syncShell();
+  if(!silent) toast("Now viewing the prototype as: " + ({guest:"Guest (no account)", owner:"Boat owner — Grif H.", crew:"Crew member — Sofia L.", admin:"Admin — Tiff H."})[role]);
+}
+function syncShell(){
+  $$(".rolechip").forEach(c=>c.classList.toggle("on", c.getAttribute("data-role")===DB.session.role));
+  const who = { guest:"Not signed in — guests never need an account", owner:"Signed in as Grif H. · Boat owner", crew:"Signed in as Sofia L. · Crew (stewardess)", admin:"Signed in as Tiff H. · Admin" }[DB.session.role];
+  $("#whoami").textContent = who;
+  $("#loginlink").textContent = DB.session.role==="guest" ? "Sign in" : "Account";
+  const p = route.path;
+  const nav = p==="/" ? "home" : (p.startsWith("/vessel")||p.startsWith("/crew/")) ? "vessel" : p.startsWith("/inbox")||p.startsWith("/mail") ? "inbox" : p.startsWith("/login")||p.startsWith("/account") ? "login" : "";
+  $$("#topnav a").forEach(a=>a.classList.toggle("active", a.getAttribute("data-nav")===nav));
+  updateMailBadge();
+}
+$$(".rolechip").forEach(c=>c.addEventListener("click", ()=>{ setRole(c.getAttribute("data-role")); }));
+
+function trackerHTML(step, charter){
+  const steps = [
+    { t:"Choose your crew", s:"On the Vessel Page" },
+    { t:"Your details", s:"Name, email, mobile" },
+    { t:"Review the draft", s:"Check the agreement" },
+    { t:"Requests sent", s: charter && charter.status==="confirmed" ? "Confirmed — PDF sent" : "Crew replies by email" }
+  ];
+  return '<ol class="tracker">' + steps.map((st,i)=>{
+    const n = i+1; const cls = n<step ? "done" : n===step ? "now" : "";
+    const mark = n<step ? "✓" : n;
+    return '<li class="'+cls+'"><span class="n">'+mark+'</span><span><span class="t">'+st.t+'</span><br><span class="s">'+st.s+'</span></span></li>';
+  }).join("") + "</ol>";
+}
+function pageHead(kicker, title, sub){
+  return '<p class="tiny" style="font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-d);margin-bottom:.3rem">'+esc(kicker)+'</p><h1 style="margin-bottom:.4rem">'+esc(title)+'</h1>' + (sub? '<p class="muted" style="max-width:720px;margin-bottom:1.2rem">'+sub+'</p>' : '<div style="margin-bottom:.6rem"></div>');
+}
+
+/* ============================ Home ============================ */
+function renderHome(){
+  app.innerHTML =
+  '<div class="hero-band"><img src="assets/boat-hero.webp" alt="Illustration of the motor yacht Azure Dream at her dock in Fort Lauderdale" />'+
+    '<div class="hero-cap"><h1>The whole CharterCrew pilot, clickable</h1><p>Every page and flow from the build plan — guest, owner, crew and admin — running in your browser with sample data. No backend, no payments, nothing is saved when you close the tab.</p></div></div>'+
+  '<h2 style="margin-bottom:.8rem">Start a journey</h2>'+
+  '<div class="jgrid">'+
+    journeyCard("Guest journey · E–H, J","Book a charter","Open the Vessel Page for Azure Dream, pick Sunday 20 December 2026, choose crew, add your details, review the draft agreement and send the requests.","#/vessel","Open the Vessel Page →")+
+    journeyCard("Owner journey · B, C","Set up a boat & crew","Grif's owner screens: boat details, photos, rules and standards, the page-address check, the crew list and invitations.","#/owner/boat","Open boat set-up →")+
+    journeyCard("Crew journey · D, H","Complete a profile & reply","The invitation form Tom received, Sofia's profile set-up with rate, weekly hours and time off — and the request inbox.","#/crew/setup","Open crew set-up →")+
+    journeyCard("Admin journey · K","Records, settings, email log","Read-only charter records, the five charter statuses, pilot settings and every email the system sent.","#/admin/charters","Open admin →")+
+  '</div>'+
+  '<h2 style="margin-bottom:.3rem">Every screen in the pilot</h2>'+
+  '<p class="muted" style="margin-bottom:1rem">Modules A–K from the feature list. Each link opens the real screen in this prototype.</p>'+
+  '<div class="screenlist">'+
+    screenMod("A · People & logins",[["Sign in","A-1","#/login"],["Forgot password","A-2","#/forgot"],["Set password from invitation","A-3","#/invite/inv-tom-7f3a"],["No public sign-up","A-4","#/login"],["Guest needs no account","A-5","#/vessel"]])+
+    screenMod("B · Boat set-up (owner)",[["Boat details & rules","B-1–B-5","#/owner/boat"],["Photos, captions & order","B-6","#/owner/boat"],["Page address with Check","B-8","#/owner/boat"],["Edit after publishing","B-9","#/owner/boat"]])+
+    screenMod("C · Crew list (owner)",[["Crew list & statuses","C-1","#/owner/crew"],["Invite crew by email","C-2","#/owner/crew"],["Add existing crew","C-3","#/owner/crew"],["Example agreement (watermarked)","C-6","#/agreement/example"]])+
+    screenMod("D · Crew profile set-up",[["Profile form & password","D-1–D-4","#/crew/setup"],["Licence & expiry (captains)","D-5","#/crew/setup"],["Rate & shortest booking","D-6","#/crew/setup"],["Weekly hours & time off","D-7–D-8","#/crew/setup"]])+
+    screenMod("E · Vessel Page",[["Azure Dream — book a charter","E-1–E-19","#/vessel"],["Vessel Page (phone layout)","E-17","#/vessel"]])+
+    screenMod("F · Crew public pages",[["Captain page — Marcus R.","F-1","#/crew/marcus-r"],["Captain page — Dana W.","F-1","#/crew/dana-w"],["Stewardess page — Sofia L.","F-1","#/crew/sofia-l"],["Stewardess page — Priya N.","F-1","#/crew/priya-n"]])+
+    screenMod("G · Guest details",[["Your details & statements","G-1–G-4","#/vessel"],["Draft agreement (no phones)","G-5","#/vessel"],["Four-step tracker","G-6","#/vessel"]])+
+    screenMod("H · Requests & replies",[["Email inbox (all pilot email)","H-1","#/inbox"],["Reply to a request","H-2","#/inbox"],["Charter status page","H-6","#/inbox"]])+
+    screenMod("J · Crew Agreement",[["Example agreement (watermarked)","J-8","#/agreement/example"],["Live agreement appears here","J-1","#/inbox"]])+
+    screenMod("K · Records & admin",[["All charters","K-1","#/admin/charters"],["Settings — reply limit & reserved words","K-5–K-6","#/admin/settings"],["Email log","K-7","#/admin/emails"],["People & boats","K-3","#/admin/people"]])+
+  '</div>'+
+  '<div class="notice" style="margin-top:1.4rem"><strong>Try the acceptance flow:</strong> Vessel Page → tick Captain Marcus R. and (from 2:00 PM) Sofia L. → Continue → details → draft → Send requests → open the <a href="#/inbox">email inbox</a> → Accept as both crew → the charter confirms and the agreement PDF is emailed. Then open the same reply link again to see “already answered”.</div>';
+}
+function journeyCard(tag,title,body,href,cta){
+  return '<a class="card jcard" href="'+href+'"><span class="tag">'+esc(tag)+'</span><h3>'+esc(title)+'</h3><p class="small muted">'+esc(body)+'</p><p style="margin-top:.6rem;font-weight:700;color:var(--teal-d)">'+esc(cta)+'</p></a>';
+}
+function screenMod(title, rows){
+  return '<div class="card screenmod"><h3>'+esc(title)+'</h3><ul>'+ rows.map(r=>'<li><a href="'+r[2]+'"><span>'+esc(r[0])+'</span><span class="fid">'+esc(r[1])+'</span></a></li>').join("") +'</ul></div>';
+}
+
+/* ============================ A · Auth ============================ */
+function renderLogin(){
+  app.innerHTML = '<div class="center-narrow"><div class="card formcard">'+
+    '<h2>Sign in</h2><p class="sub">CharterCrew accounts are by invitation only. There is no public sign-up — owners invite crew, and an admin invites owners. Guests never need an account.</p>'+
+    '<form id="loginform" novalidate>'+
+    '<div class="field"><label for="li-email">Email address</label><input type="email" id="li-email" value="grif@chartercrew.test" /><p class="err">Enter the email address your invitation was sent to.</p></div>'+
+    '<div class="field"><label for="li-pass">Password</label><input type="password" id="li-pass" value="prototype" /><p class="err">Enter your password.</p></div>'+
+    '<button class="btn btn-primary btn-block" type="submit">Sign in</button></form>'+
+    '<p class="small" style="margin-top:.9rem"><a href="#/forgot">Forgot your password?</a></p>'+
+    '<hr class="divider"><p class="small muted">Prototype accounts (any password works):<br>Owner — grif@chartercrew.test · Crew — sofia@chartercrew.test · Admin — tiff@chartercrew.test</p>'+
+    '<p class="small muted" style="margin-top:.5rem">Invited but not set up yet? An invited user cannot sign in until they set a password from their invitation email — <a href="#/invite/inv-tom-7f3a">open Tom&rsquo;s invitation</a>.</p>'+
+  '</div></div>';
+  $("#loginform").addEventListener("submit", e=>{
+    e.preventDefault();
+    const email = $("#li-email").value.trim().toLowerCase(), pass = $("#li-pass").value;
+    let ok = true;
+    $$(".field", e.target).forEach(f=>f.classList.remove("invalid"));
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("#li-email").closest(".field").classList.add("invalid"); ok=false; }
+    if(!pass){ $("#li-pass").closest(".field").classList.add("invalid"); ok=false; }
+    if(!ok) return;
+    if(email==="sofia@chartercrew.test" || email==="marcus@chartercrew.test"){ setRole("crew", true); toast("Signed in as crew. Opening your profile set-up."); go("#/crew/setup"); }
+    else if(email==="tiff@chartercrew.test"){ setRole("admin", true); toast("Signed in as admin."); go("#/admin/charters"); }
+    else { setRole("owner", true); toast("Signed in as Grif H. (owner)."); go("#/owner/boat"); }
+  });
+}
+function renderForgot(){
+  app.innerHTML = '<div class="center-narrow"><div class="card formcard">'+
+    '<h2>Reset your password</h2><p class="sub">Enter your account email and we will send a single-use reset link. The link expires after one hour.</p>'+
+    '<form id="fgform"><div class="field"><label for="fg-email">Email address</label><input type="email" id="fg-email" placeholder="you@example.com" /><p class="err">Enter a valid email address.</p></div>'+
+    '<button class="btn btn-primary btn-block" type="submit">Email me a reset link</button></form>'+
+    '<div id="fgdone"></div><p class="small" style="margin-top:.9rem"><a href="#/login">Back to sign in</a></p></div></div>';
+  $("#fgform").addEventListener("submit", e=>{
+    e.preventDefault();
+    const em = $("#fg-email").value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ $("#fg-email").closest(".field").classList.add("invalid"); return; }
+    sendEmail(em, "password-reset", "Reset your CharterCrew password",
+      '<p>Hi,</p><p>Use the link below to set a new password. It works once and expires in one hour.</p><p><strong>Reset link:</strong> chartercrew.com/reset/reset-9c21 (shown in this prototype as a page link)</p>',
+      null, [{ label:"Set a new password", hash:"#/reset" }]);
+    $("#fgdone").innerHTML = '<div class="notice ok" style="margin-top:1rem">Reset email sent to '+esc(em)+'. Open the <a href="#/inbox">prototype inbox</a> to see it logged.</div>';
+  });
+}
+function renderReset(){
+  app.innerHTML = '<div class="center-narrow"><div class="card formcard">'+
+    '<h2>Set a new password</h2><p class="sub">This reset link is single-use. After you save, it cannot be used again.</p>'+
+    '<form id="rsform"><div class="field"><label for="rs-p1">New password</label><input type="password" id="rs-p1" /><p class="err">Use at least 10 characters.</p></div>'+
+    '<div class="field"><label for="rs-p2">New password again</label><input type="password" id="rs-p2" /><p class="err">The two passwords do not match.</p></div>'+
+    '<button class="btn btn-primary btn-block" type="submit">Save new password</button></form></div></div>';
+  $("#rsform").addEventListener("submit", e=>{
+    e.preventDefault();
+    const p1=$("#rs-p1").value, p2=$("#rs-p2").value; let ok=true;
+    $$(".field",e.target).forEach(f=>f.classList.remove("invalid"));
+    if(p1.length<10){ $("#rs-p1").closest(".field").classList.add("invalid"); ok=false; }
+    if(p1!==p2){ $("#rs-p2").closest(".field").classList.add("invalid"); ok=false; }
+    if(!ok) return;
+    toast("Password updated. Please sign in."); go("#/login");
+  });
+}
+function renderInvite(token){
+  const inv = DB.pendingInvites.find(i=>i.token===token);
+  if(!inv){ app.innerHTML = '<div class="center-narrow"><div class="card formcard"><h2>Invitation not found</h2><p class="sub">This invitation link is not valid. Invitation links work once and expire after 7 days.</p><a class="btn btn-ghost" href="#/login">Go to sign in</a></div></div>'; return; }
+  if(inv.used){ app.innerHTML = '<div class="center-narrow"><div class="card formcard"><h2>Invitation already used</h2><p class="sub">This invitation has already been used to set a password. If that was not you, contact the boat owner.</p><a class="btn btn-primary" href="#/login">Sign in</a></div></div>'; return; }
+  const boat = boatById(inv.boatId);
+  app.innerHTML = '<div class="center-narrow"><div class="card formcard">'+
+    '<h2>You are invited to crew on '+esc(boat.name)+'</h2>'+
+    '<p class="sub">Grif H. (the boat owner) invited you as a <strong>'+esc(inv.role)+'</strong>. Your details from the invitation are filled in below — set a password, then complete your crew profile. This link works once and expires in 7 days.</p>'+
+    '<form id="invform" novalidate>'+
+    '<div class="field"><label>Full legal name</label><input type="text" id="inv-name" value="'+esc(inv.name)+'" /><p class="err">Enter your full legal name.</p></div>'+
+    '<div class="frow"><div class="field"><label>Email address</label><input type="email" id="inv-email" value="'+esc(inv.email)+'" /><p class="err">Enter a valid email address.</p></div>'+
+    '<div class="field"><label>Mobile number</label><input type="tel" id="inv-phone" value="'+esc(inv.phone)+'" /><p class="err">Enter your mobile number.</p></div></div>'+
+    '<div class="frow"><div class="field"><label>Create a password</label><input type="password" id="inv-p1" /><p class="err">Use at least 10 characters.</p></div>'+
+    '<div class="field"><label>Password again</label><input type="password" id="inv-p2" /><p class="err">The two passwords do not match.</p></div></div>'+
+    '<button class="btn btn-primary btn-block" type="submit">Set password &amp; continue to my profile</button></form>'+
+    '<p class="hint" style="margin-top:.8rem">Your legal name is only ever shown to the owner, the guest who books you (on the private agreement) and admin. Public pages show only your first name and last initial.</p>'+
+  '</div></div>';
+  $("#invform").addEventListener("submit", e=>{
+    e.preventDefault();
+    let ok = true; $$(".field",e.target).forEach(f=>f.classList.remove("invalid"));
+    if($("#inv-name").value.trim().split(/\s+/).length<2){ $("#inv-name").closest(".field").classList.add("invalid"); ok=false; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#inv-email").value.trim())){ $("#inv-email").closest(".field").classList.add("invalid"); ok=false; }
+    if($("#inv-phone").value.replace(/\D/g,"").length<7){ $("#inv-phone").closest(".field").classList.add("invalid"); ok=false; }
+    if($("#inv-p1").value.length<10){ $("#inv-p1").closest(".field").classList.add("invalid"); ok=false; }
+    if($("#inv-p1").value!==$("#inv-p2").value){ $("#inv-p2").closest(".field").classList.add("invalid"); ok=false; }
+    if(!ok) return;
+    inv.used = true;
+    // Build the new crew profile from THIS invitation — name, role and
+    // contact details all come from the invite and the form, never from
+    // another crew member's record.
+    const legalName = $("#inv-name").value.trim();
+    const parts = legalName.split(/\s+/);
+    const firstName = parts[0];
+    const lastInitial = (parts[parts.length-1]||"").charAt(0).toUpperCase();
+    let slug = (firstName+"-"+lastInitial).toLowerCase().replace(/[^a-z0-9-]/g,"");
+    if(slug.length<3 || TAKEN_SLUGS.includes(slug)) slug = slug + "-" + (DB.seq.token++);
+    const crewId = inv.crewId || ("c-"+slug);
+    const bc = DB.boatCrew.find(x=>x.boatId===inv.boatId && x.crewId===crewId);
+    if(bc){ bc.status="complete"; bc.completedAt="2026-12-04"; }
+    const isCap = inv.role==="captain";
+    DB.crew.push({ id:crewId, userId:"u-"+crewId, slug, role:inv.role, legalName, firstName, lastInitial,
+      phone:$("#inv-phone").value.trim(), email:$("#inv-email").value.trim().toLowerCase(), city:"Fort Lauderdale", state:"FL", photo:"assets/crew-dana.webp",
+      bio:"", languages:["English"], years:0, strengths:"", largestBoat:"", largestGroup:"", licenceType:isCap?"USCG Master 50 Ton":"", licenceExpiry:"", licenceVerified:false,
+      rateCents:isCap?8000:4500, minHours:4, lastOnlineMins:1, status:"complete",
+      weekly:{0:{on:true,start:480,end:1200},1:{on:true,start:480,end:1200},2:{on:true,start:480,end:1200},3:{on:true,start:480,end:1200},4:{on:true,start:480,end:1200},5:{on:true,start:480,end:1200},6:{on:true,start:480,end:1200}}, timeOff:[] });
+    TAKEN_SLUGS.push(slug);
+    editingCrewId = crewId;
+    setRole("crew", true);
+    toast("Welcome aboard, "+firstName+". Now complete your crew profile.");
+    go("#/crew/setup");
+  });
+}
+</script>
+<script>
+/* ============================ Owner shell ============================ */
+function ownerShell(active, inner){
+  return '<div class="dash"><aside class="card sidenav">'+
+    '<div class="who"><strong>Grif H.</strong><br><span class="small muted">Boat owner · grif@chartercrew.test</span></div>'+
+    '<a href="#/owner/boat" class="'+(active==="boat"?"on":"")+'">Boat set-up — Azure Dream</a>'+
+    '<a href="#/owner/crew" class="'+(active==="crew"?"on":"")+'">Crew list</a>'+
+    '<a href="#/vessel" class="'+(active==="vessel"?"on":"")+'">View my Vessel Page</a>'+
+    '<a href="#/agreement/example">Example crew agreement</a>'+
+    '<a href="#/inbox">Email inbox</a>'+
+  '</aside><div>'+inner+'</div></div>';
+}
+
+/* ============================ B · Boat set-up ============================ */
+function renderOwnerBoat(){
+  const b = boatById("boat-1");
+  const photos = b.photos.map((p,i)=>
+    '<div class="photorow"><img src="'+p.src+'" alt="" /><input type="text" value="'+esc(p.caption)+'" data-caption="'+i+'" aria-label="Caption for photo '+(i+1)+'" />'+
+    '<button type="button" class="iconbtn" data-move="-1" data-idx="'+i+'" aria-label="Move photo up">↑</button>'+
+    '<button type="button" class="iconbtn" data-move="1" data-idx="'+i+'" aria-label="Move photo down">↓</button></div>').join("");
+  const inner =
+  '<div class="card formcard"><h2>Boat set-up — '+esc(b.name)+'</h2>'+
+  '<p class="sub">These details appear on your public Vessel Page. You can edit everything after publishing. Your public name on the page is <strong>Grif H.</strong> — owners are shown by first name and last initial, like crew.</p>'+
+  '<form id="boatform">'+
+  '<div class="frow"><div class="field"><label>Boat name</label><input type="text" id="b-name" value="'+esc(b.name)+'" /></div>'+
+  '<div class="field"><label>Builder / make</label><input type="text" id="b-builder" value="'+esc(b.builder)+'" /></div></div>'+
+  '<div class="frow"><div class="field"><label>Model</label><input type="text" id="b-model" value="'+esc(b.model)+'" /></div>'+
+  '<div class="field"><label>Year</label><input type="number" id="b-year" value="'+b.year+'" /></div></div>'+
+  '<div class="frow"><div class="field"><label>Length (ft)</label><input type="number" id="b-length" value="'+b.lengthFt+'" /></div>'+
+  '<div class="field"><label>Boat type</label><select id="b-type"><option'+(b.type==="Motor yacht"?" selected":"")+'>Motor yacht</option><option'+(b.type==="Sailing yacht"?" selected":"")+'>Sailing yacht</option><option'+(b.type==="Catamaran"?" selected":"")+'>Catamaran</option><option'+(b.type==="Center console"?" selected":"")+'>Center console</option></select></div></div>'+
+  '<div class="frow"><div class="field"><label>Guest capacity (max)</label><input type="number" id="b-cap" value="'+b.capacity+'" /></div>'+
+  '<div class="field"><label>Cabins / Heads</label><div style="display:flex;gap:.5rem"><input type="number" id="b-cabins" value="'+b.cabins+'" aria-label="Cabins" /><input type="number" id="b-heads" value="'+b.heads+'" aria-label="Heads" /></div></div></div>'+
+  '<div class="field"><label>Description</label><textarea id="b-desc">'+esc(b.description)+'</textarea></div>'+
+  '<div class="frow"><div class="field"><label>Marina</label><input type="text" id="b-marina" value="'+esc(b.marina)+'" /></div>'+
+  '<div class="field"><label>City / State</label><div style="display:flex;gap:.5rem"><input type="text" id="b-city" value="'+esc(b.city)+'" /><input type="text" id="b-state" value="'+esc(b.state)+'" style="max-width:90px" /></div></div></div>'+
+  '<div class="field"><label>Pick-up point (shown to guests)</label><input type="text" id="b-pickup" value="'+esc(b.pickup)+'" /></div>'+
+  '<hr class="divider"><h3 style="margin-bottom:.7rem">Charter rules</h3>'+
+  '<div class="frow"><div class="field"><label>Shortest charter (hours)</label><input type="number" id="b-minh" value="'+b.minHours+'" min="1" max="12" /></div>'+
+  '<div class="field"><label>Longest charter (hours)</label><input type="number" id="b-maxh" value="'+b.maxHours+'" min="2" max="14" /></div></div>'+
+  '<div class="frow"><div class="field"><label>Earliest start</label><input type="time" id="b-earliest" value="'+pad2(Math.floor(b.earliestStart/60))+':'+pad2(b.earliestStart%60)+'" /></div>'+
+  '<div class="field"><label>Latest finish</label><input type="time" id="b-latest" value="'+pad2(Math.floor(b.latestFinish/60))+':'+pad2(b.latestFinish%60)+'" /></div></div>'+
+  '<div class="frow"><div class="field"><label>Max stewardesses per charter</label><input type="number" id="b-stewlimit" value="'+b.stewardessLimit+'" min="0" max="4" /></div>'+
+  '<div class="field"><label>Crew list cap for this boat</label><input type="number" value="'+b.crewCap+'" disabled /><p class="hint">Set by admin default ('+DB.settings.crewCapDefault+'). One person can crew on several boats.</p></div></div>'+
+  '<div class="field"><label>House rules (one per line)</label><textarea id="b-rules">'+esc(b.rules.join("\n"))+'</textarea></div>'+
+  '<hr class="divider"><h3 style="margin-bottom:.4rem">Crew standards <span class="pill pill-grey">shown on the Vessel Page — display only</span></h3>'+
+  '<div class="field"><label>Captain standard</label><textarea id="b-stdc" style="min-height:4rem">'+esc(b.standardsCaptain)+'</textarea></div>'+
+  '<div class="field"><label>Stewardess standard</label><textarea id="b-stds" style="min-height:4rem">'+esc(b.standardsStewardess)+'</textarea></div>'+
+  '<hr class="divider"><h3 style="margin-bottom:.7rem">Photos <span class="small muted" style="font-family:var(--font-ui)">— captions and order appear on the Vessel Page</span></h3>'+
+  '<div class="photolist" id="photolist">'+photos+'</div>'+
+  '<button type="button" class="btn btn-ghost btn-sm" id="addphoto" style="margin-top:.6rem">+ Add a photo</button>'+
+  '<hr class="divider">'+ slugFieldHTML("b-slug", b.slug) +
+  '<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem"><button class="btn btn-primary" type="submit">Save &amp; publish</button>'+
+  '<a class="btn btn-ghost" href="#/vessel">Preview the Vessel Page</a></div>'+
+  '<p class="hint" style="margin-top:.6rem">Status: <strong>Published</strong> · chartercrew.com/'+esc(b.slug)+' · A second boat is a “Should” item and is not in the pilot.</p>'+
+  '</form></div>';
+  app.innerHTML = ownerShell("boat", inner);
+  wireSlugChecks(app);
+  const wirePhotoButtons = ()=>{
+    $$("#photolist [data-move]").forEach(btn=>btn.addEventListener("click", ()=>{
+      const i = Number(btn.getAttribute("data-idx")), d = Number(btn.getAttribute("data-move")), j = i+d;
+      if(j<0 || j>=b.photos.length) return;
+      const t = b.photos[i]; b.photos[i]=b.photos[j]; b.photos[j]=t;
+      renderOwnerBoat(); toast("Photo order updated.");
+    }));
+  };
+  wirePhotoButtons();
+  $("#addphoto").addEventListener("click", ()=>{ b.photos.push({ src:"assets/boat-stern.webp", caption:"New photo — edit this caption" }); renderOwnerBoat(); });
+  $("#boatform").addEventListener("submit", e=>{
+    e.preventDefault();
+    const slugVal = validateSlug($("#b-slug").value);
+    const msg = $("#b-slug-msg");
+    if(!slugVal.ok){ msg.textContent = "✕ " + slugVal.msg; msg.className="slugmsg bad"; $("#b-slug").focus(); toast("The page address needs fixing before saving."); return; }
+    b.name = $("#b-name").value.trim() || b.name;
+    b.builder = $("#b-builder").value; b.model = $("#b-model").value; b.year = Number($("#b-year").value)||b.year;
+    b.lengthFt = Number($("#b-length").value)||b.lengthFt; b.type = $("#b-type").value;
+    b.capacity = Number($("#b-cap").value)||b.capacity; b.cabins = Number($("#b-cabins").value)||0; b.heads = Number($("#b-heads").value)||0;
+    b.description = $("#b-desc").value; b.marina = $("#b-marina").value; b.city = $("#b-city").value; b.state = $("#b-state").value;
+    b.pickup = $("#b-pickup").value;
+    b.minHours = Math.max(1, Number($("#b-minh").value)||b.minHours); b.maxHours = Math.max(b.minHours, Number($("#b-maxh").value)||b.maxHours);
+    const et = $("#b-earliest").value.split(":"), lt = $("#b-latest").value.split(":");
+    if(et.length===2) b.earliestStart = Number(et[0])*60 + Number(et[1]);
+    if(lt.length===2) b.latestFinish = Number(lt[0])*60 + Number(lt[1]);
+    b.stewardessLimit = Math.max(0, Number($("#b-stewlimit").value)||0);
+    b.rules = $("#b-rules").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    b.standardsCaptain = $("#b-stdc").value; b.standardsStewardess = $("#b-stds").value;
+    $$("#photolist [data-caption]").forEach(inp=>{ const i=Number(inp.getAttribute("data-caption")); if(b.photos[i]) b.photos[i].caption = inp.value; });
+    if(slugVal.slug !== b.slug){ const ix = TAKEN_SLUGS.indexOf(b.slug); if(ix>=0) TAKEN_SLUGS[ix]=slugVal.slug; b.slug = slugVal.slug; }
+    toast("Boat saved and published at chartercrew.com/"+b.slug);
+    renderOwnerBoat();
+  });
+}
+
+/* ============================ C · Crew list ============================ */
+function renderOwnerCrew(){
+  const b = boatById("boat-1");
+  const rows = boatCrewList(b.id).map(bc=>{
+    const c = crewById(bc.crewId);
+    const inv = DB.pendingInvites.find(i=>i.crewId===bc.crewId);
+    const name = c ? publicName(c) : (inv ? inv.name : "Invited crew");
+    const email = c ? c.email : (inv ? inv.email : "");
+    return '<tr><td><strong>'+esc(name)+'</strong><br><span class="small muted">'+esc(email)+'</span></td>'+
+      '<td>'+(bc.role==="captain"?"Captain":"Stewardess")+'</td>'+
+      '<td>'+(bc.status==="complete" ? '<span class="pill pill-ok">Profile complete</span>' : '<span class="pill pill-warn">Invited — profile not finished</span>')+'<br><span class="tiny muted">Invited '+esc(bc.invitedAt||"")+'</span></td>'+
+      '<td>'+(c && bc.status==="complete" ? '<a href="#/crew/'+c.slug+'">Public page</a><br>' : '')+
+      '<button class="btn btn-ghost btn-sm" data-remove="'+bc.crewId+'">Remove from boat</button></td></tr>';
+  }).join("");
+  const activeCount = boatCrewList(b.id).length;
+  const others = DB.crew.filter(c=>c.status==="complete" && !boatCrewList(b.id).some(bc=>bc.crewId===c.id));
+  const inner =
+  '<div class="card formcard"><h2>Crew list — '+esc(b.name)+'</h2>'+
+  '<p class="sub">'+activeCount+' of '+b.crewCap+' crew spots used. Removing someone takes them off this boat only — their profile and any past charters or agreements are never changed.</p>'+
+  '<div class="tablewrap"><table><thead><tr><th>Crew member</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+  '<p class="small" style="margin-top:.8rem"><a href="#/agreement/example">View the example crew agreement</a> <span class="muted">(watermarked sample of what your crew sign)</span></p></div>'+
+  '<div class="two" style="margin-top:1.1rem">'+
+  '<div class="card formcard"><h3>Invite new crew</h3><p class="sub">They receive an email with a single-use link to set a password and complete their profile.</p>'+
+  '<form id="inviteform"><div class="field"><label>Role</label><select id="iv-role"><option value="captain">Captain</option><option value="stewardess">Stewardess</option></select></div>'+
+  '<div class="field"><label>Full name</label><input type="text" id="iv-name" placeholder="e.g. Alex Morgan" /><p class="err">Enter the crew member’s full name.</p></div>'+
+  '<div class="field"><label>Email address</label><input type="email" id="iv-email" placeholder="name@example.com" /><p class="err">Enter a valid email address.</p></div>'+
+  '<div class="field"><label>Mobile number</label><input type="tel" id="iv-phone" placeholder="(954) 555-0100" /><p class="err">Enter a mobile number.</p></div>'+
+  '<button class="btn btn-primary" type="submit">Send invitation</button></form><div id="invitedone"></div></div>'+
+  '<div class="card formcard"><h3>Add existing crew</h3><p class="sub">Crew already on CharterCrew can be added to this boat without a new invitation — one person can crew on several boats.</p>'+
+  (others.length ? '<div class="field"><label>Crew member with a complete profile</label><select id="existing-sel">'+others.map(c=>'<option value="'+c.id+'">'+esc(publicName(c))+' — '+(c.role==="captain"?"Captain":"Stewardess")+', '+esc(c.city)+'</option>').join("")+'</select></div><button class="btn btn-navy" id="addexisting">Add to '+esc(b.name)+'</button>'
+    : '<p class="small muted">Every crew member with a complete profile is already on this boat.</p>')+
+  '</div></div>';
+  app.innerHTML = ownerShell("crew", inner);
+  $$("[data-remove]").forEach(btn=>btn.addEventListener("click", ()=>{
+    const bc = DB.boatCrew.find(x=>x.boatId===b.id && x.crewId===btn.getAttribute("data-remove"));
+    if(bc){ bc.status = "removed"; toast("Removed from this boat. Their profile and past charters are untouched."); renderOwnerCrew(); }
+  }));
+  const addBtn = $("#addexisting");
+  if(addBtn) addBtn.addEventListener("click", ()=>{
+    const cid = $("#existing-sel").value;
+    if(activeCount >= b.crewCap){ toast("This boat’s crew list is full ("+b.crewCap+")."); return; }
+    const ex = DB.boatCrew.find(x=>x.boatId===b.id && x.crewId===cid);
+    if(ex) ex.status = "complete"; else DB.boatCrew.push({ boatId:b.id, crewId:cid, role:crewById(cid).role, status:"complete", invitedAt:"2026-12-04", completedAt:"2026-12-04" });
+    toast(publicName(crewById(cid))+" added to "+b.name+"."); renderOwnerCrew();
+  });
+  $("#inviteform").addEventListener("submit", e=>{
+    e.preventDefault();
+    let ok = true; $$(".field",e.target).forEach(f=>f.classList.remove("invalid"));
+    if($("#iv-name").value.trim().split(/\s+/).length<2){ $("#iv-name").closest(".field").classList.add("invalid"); ok=false; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("#iv-email").value.trim())){ $("#iv-email").closest(".field").classList.add("invalid"); ok=false; }
+    if($("#iv-phone").value.replace(/\D/g,"").length<7){ $("#iv-phone").closest(".field").classList.add("invalid"); ok=false; }
+    if(!ok) return;
+    if(boatCrewList(b.id).length >= b.crewCap){ toast("This boat’s crew list is full ("+b.crewCap+"). Remove someone first."); return; }
+    const name = $("#iv-name").value.trim(), email = $("#iv-email").value.trim();
+    const n = DB.seq.token++;
+    const token = "inv-new-"+n, crewId = "c-inv-"+n;
+    DB.pendingInvites.push({ id:token, token, crewId, role:$("#iv-role").value, name, email, phone:$("#iv-phone").value.trim(), boatId:b.id, used:false });
+    DB.boatCrew.push({ boatId:b.id, crewId, role:$("#iv-role").value, status:"invited", invitedAt:"2026-12-04", completedAt:null });
+    sendEmail(email, "crew-invitation", "You are invited to crew on "+b.name,
+      '<p>Hi '+esc(name.split(" ")[0])+',</p><p>Grif H. has invited you to join the crew of <strong>'+esc(b.name)+'</strong> as a '+esc($("#iv-role").value)+' on CharterCrew.</p><p>Use the button below to set your password and complete your crew profile. The link works once and expires in 7 days.</p>',
+      null, [{ label:"Set password & complete profile", hash:"#/invite/"+token }]);
+    $("#invitedone").innerHTML = '<div class="notice ok" style="margin-top:1rem">Invitation sent to '+esc(email)+'. See it in the <a href="#/inbox">prototype inbox</a>.</div>';
+    e.target.reset();
+  });
+}
+</script>
+<script>
+/* ============================ Crew shell ============================ */
+function crewShell(active, inner){
+  const me = crewById(typeof editingCrewId!=="undefined" ? editingCrewId : "c-sofia") || crewById("c-sofia");
+  return '<div class="dash"><aside class="card sidenav">'+
+    '<div class="who"><strong>'+esc(publicName(me))+'</strong><br><span class="small muted">Crew · '+(me.role==="captain"?"Captain":"Stewardess")+' · '+esc(me.email)+'</span></div>'+
+    '<a href="#/crew/setup" class="'+(active==="setup"?"on":"")+'">My profile set-up</a>'+
+    '<a href="#/crew/'+me.slug+'">My public page</a>'+
+    '<a href="#/inbox">My request emails</a>'+
+    '<a href="#/vessel">Azure Dream Vessel Page</a>'+
+  '</aside><div>'+inner+'</div></div>';
+}
+
+/* ============================ D · Crew profile set-up ============================ */
+let editingCrewId = "c-sofia";
+function renderCrewSetup(){
+  const c = crewById(editingCrewId) || crewById("c-sofia");
+  const isCaptain = c.role === "captain";
+  const weekRows = DAYS.map((d,di)=>{
+    const w = c.weekly[di] || { on:false, start:480, end:1200 };
+    return '<div class="weekday"><div class="wd"><span>'+d+'</span><label class="switch" aria-label="Available on '+d+'"><input type="checkbox" data-wd-on="'+di+'"'+(w.on?" checked":"")+' /><span class="tr"></span></label></div>'+
+    '<div class="times"><input type="time" data-wd-start="'+di+'" value="'+pad2(Math.floor(w.start/60))+':'+pad2(w.start%60)+'" /> <span class="muted">to</span> <input type="time" data-wd-end="'+di+'" value="'+pad2(Math.floor(w.end/60))+':'+pad2(w.end%60)+'" /></div></div>';
+  }).join("");
+  const offRows = c.timeOff.length ? c.timeOff.map(b=>'<tr><td>'+fmtDateShort(b.date)+'</td><td>'+(b.start===0&&b.end===1440?"All day":fmtTime(b.start)+" – "+fmtTime(b.end))+'</td><td>'+esc(b.note||"")+'</td><td><button type="button" class="btn btn-ghost btn-sm" data-del-off="'+b.id+'">Remove</button></td></tr>').join("") : '<tr><td colspan="4" class="muted">No time off booked.</td></tr>';
+  const inner =
+  '<div class="card formcard"><h2>Crew profile set-up — '+esc(publicName(c))+'</h2>'+
+  '<p class="sub">Editing the profile for <strong>'+esc(c.legalName)+'</strong> ('+(isCaptain?"Captain":"Stewardess")+'). Guests only ever see your public name — <strong>'+esc(publicName(c))+'</strong> — never your last name, phone or email. Changes go live on the Vessel Page straight away.</p>'+
+  '<form id="crewform">'+
+  '<div class="field"><label>About you (public)</label><textarea id="cf-bio">'+esc(c.bio)+'</textarea><p class="hint">Shown on your public page and in the Vessel Page quick view.</p></div>'+
+  '<div class="frow"><div class="field"><label>City</label><input type="text" id="cf-city" value="'+esc(c.city)+'" /></div>'+
+  '<div class="field"><label>State</label><input type="text" id="cf-state" value="'+esc(c.state)+'" /></div></div>'+
+  '<div class="frow"><div class="field"><label>Languages (comma separated)</label><input type="text" id="cf-lang" value="'+esc(c.languages.join(", "))+'" /></div>'+
+  '<div class="field"><label>Years of experience</label><input type="number" id="cf-years" value="'+c.years+'" min="0" max="60" /></div></div>'+
+  '<div class="field"><label>Strengths</label><input type="text" id="cf-strengths" value="'+esc(c.strengths)+'" /></div>'+
+  '<div class="frow"><div class="field"><label>Largest group served</label><input type="text" id="cf-group" value="'+esc(c.largestGroup)+'" /></div>'+
+  (isCaptain ? '<div class="field"><label>Largest boat captained</label><input type="text" id="cf-boat" value="'+esc(c.largestBoat)+'" /></div>' : '<div class="field"><label>Mobile (private — never shown publicly)</label><input type="tel" id="cf-phone" value="'+esc(c.phone)+'" /></div>')+
+  '</div>'+
+  (isCaptain ?
+    '<hr class="divider"><h3 style="margin-bottom:.7rem">Captain licence</h3>'+
+    '<div class="frow"><div class="field"><label>Licence type</label><input type="text" id="cf-lic" value="'+esc(c.licenceType)+'" /></div>'+
+    '<div class="field"><label>Licence expiry</label><input type="date" id="cf-licexp" value="'+esc(c.licenceExpiry)+'" /></div></div>'+
+    '<p class="small muted">Licence verified by admin: '+(c.licenceVerified? '<span class="pill pill-ok">Verified</span>' : '<span class="pill pill-warn">Not yet verified</span>')+' <span class="tiny">(the badge is set by admin only — a “Should” item)</span></p>'
+    : '<div class="field"><label>Mobile (private — never shown publicly)</label><input type="tel" id="cf-phone" value="'+esc(c.phone)+'" /></div>')+
+  '<hr class="divider"><h3 style="margin-bottom:.4rem">Your rate</h3>'+
+  '<div class="frow"><div class="field"><label>Hourly rate (USD)</label><input type="number" id="cf-rate" value="'+(c.rateCents/100)+'" min="1" step="1" /><p class="hint">One rate for all charters. Your fee is your rate × the longer of the charter length or your shortest booking.</p></div>'+
+  '<div class="field"><label>Shortest booking you accept (hours)</label><input type="number" id="cf-minh" value="'+c.minHours+'" min="1" max="12" /></div></div>'+
+  '<hr class="divider"><h3 style="margin-bottom:.4rem">Weekly availability</h3>'+
+  '<p class="small muted" style="margin-bottom:.7rem">Your regular working hours, in Eastern time. A charter can only be requested inside these hours.</p>'+
+  '<div class="weekgrid">'+weekRows+'</div>'+
+  '<hr class="divider"><h3 style="margin-bottom:.4rem">Time off</h3>'+
+  '<p class="small muted" style="margin-bottom:.7rem">Block dates you cannot work. Blocks are set in 30-minute steps and apply on top of your weekly hours.</p>'+
+  '<div class="tablewrap"><table><thead><tr><th>Date</th><th>Time</th><th>Note</th><th></th></tr></thead><tbody id="offrows">'+offRows+'</tbody></table></div>'+
+  '<div class="frow" style="margin-top:.8rem"><div class="field"><label>Date</label><input type="date" id="off-date" value="2026-12-24" /></div>'+
+  '<div class="field"><label>From / to (30-min steps)</label><div style="display:flex;gap:.5rem"><input type="time" id="off-start" value="09:00" step="1800" /><input type="time" id="off-end" value="17:00" step="1800" /></div></div></div>'+
+  '<div class="field"><label>Note (private)</label><input type="text" id="off-note" placeholder="e.g. Family day" /></div>'+
+  '<button type="button" class="btn btn-ghost btn-sm" id="addoff">Add time off</button>'+
+  '<hr class="divider">'+ slugFieldHTML("cf-slug", c.slug) +
+  '<button class="btn btn-primary" type="submit">Save profile</button>'+
+  ' <a class="btn btn-ghost" href="#/crew/'+c.slug+'">View my public page</a>'+
+  '<p class="hint" style="margin-top:.6rem">Last online: '+lastOnlineText(c.lastOnlineMins).replace("Online ","")+' · Extra profile photos are a “Should” item.</p>'+
+  '</form></div>';
+  app.innerHTML = crewShell("setup", inner);
+  wireSlugChecks(app);
+  const rewireOff = ()=>{
+    $$("[data-del-off]").forEach(btn=>btn.addEventListener("click", ()=>{
+      c.timeOff = c.timeOff.filter(b=>b.id!==btn.getAttribute("data-del-off"));
+      renderCrewSetup(); toast("Time-off block removed.");
+    }));
+  };
+  rewireOff();
+  $("#addoff").addEventListener("click", ()=>{
+    const d = $("#off-date").value; if(!d){ toast("Pick a date for the time off."); return; }
+    const s = $("#off-start").value.split(":"), e2 = $("#off-end").value.split(":");
+    const start = Number(s[0])*60+Number(s[1]), end = Number(e2[0])*60+Number(e2[1]);
+    if(end<=start){ toast("The end time must be after the start time."); return; }
+    c.timeOff.push({ id:"to-"+Date.now(), date:d, start, end, note:$("#off-note").value.trim() });
+    renderCrewSetup(); toast("Time off added — the Vessel Page availability updates immediately.");
+  });
+  $("#crewform").addEventListener("submit", e=>{
+    e.preventDefault();
+    const slugVal = validateSlug($("#cf-slug").value);
+    const msg = $("#cf-slug-msg");
+    if(!slugVal.ok){ msg.textContent="✕ "+slugVal.msg; msg.className="slugmsg bad"; $("#cf-slug").focus(); return; }
+    c.bio = $("#cf-bio").value; c.city = $("#cf-city").value; c.state = $("#cf-state").value;
+    c.languages = $("#cf-lang").value.split(",").map(s=>s.trim()).filter(Boolean);
+    c.years = Number($("#cf-years").value)||0; c.strengths = $("#cf-strengths").value; c.largestGroup = $("#cf-group").value;
+    if(isCaptain){ c.largestBoat = $("#cf-boat").value; c.licenceType = $("#cf-lic").value; c.licenceExpiry = $("#cf-licexp").value; }
+    else { c.phone = $("#cf-phone").value; }
+    if(isCaptain){ const ph=$("#cf-phone"); if(ph) c.phone = ph.value; }
+    c.rateCents = Math.max(100, Math.round(Number($("#cf-rate").value||0)*100));
+    c.minHours = Math.max(1, Number($("#cf-minh").value)||c.minHours);
+    DAYS.forEach((d,di)=>{
+      const on = $('[data-wd-on="'+di+'"]').checked;
+      const s = $('[data-wd-start="'+di+'"]').value.split(":"), en = $('[data-wd-end="'+di+'"]').value.split(":");
+      c.weekly[di] = { on, start:Number(s[0])*60+Number(s[1]), end:Number(en[0])*60+Number(en[1]) };
+    });
+    if(slugVal.slug !== c.slug){ const ix=TAKEN_SLUGS.indexOf(c.slug); if(ix>=0) TAKEN_SLUGS[ix]=slugVal.slug; c.slug=slugVal.slug; }
+    c.lastOnlineMins = 0;
+    toast("Profile saved. Your public page: chartercrew.com/"+c.slug);
+    renderCrewSetup();
+  });
+}
+
+/* ============================ F · Public crew page ============================ */
+function renderCrewPage(slug){
+  const c = crewBySlug(slug);
+  if(!c){ app.innerHTML = '<div class="empty card"><h2>Profile not found</h2><p>There is no crew profile at this address.</p><p style="margin-top:.8rem"><a class="btn btn-ghost" href="#/vessel">Go to the Azure Dream Vessel Page</a></p></div>'; return; }
+  const boat = boatById("boat-1");
+  const back = route.params.get("back");
+  const backHash = back ? "#/vessel?"+back : "#/vessel";
+  const roleTitle = c.role==="captain" ? "Captain" : "Stewardess";
+  const roleSection = c.role==="captain"
+    ? '<div class="card" style="padding:1.1rem"><h3>Captain credentials</h3><dl class="kv" style="margin-top:.6rem">'+
+      '<dt>Licence</dt><dd>'+esc(c.licenceType)+(c.licenceVerified?' <span class="pill pill-ok">Licence verified</span>':'')+'</dd>'+
+      '<dt>Experience</dt><dd>'+c.years+' years on the water</dd>'+
+      '<dt>Largest boat captained</dt><dd>'+esc(c.largestBoat)+'</dd>'+
+      '<dt>Largest group</dt><dd>'+esc(c.largestGroup)+'</dd></dl></div>'
+    : '<div class="card" style="padding:1.1rem"><h3>On-board service</h3><dl class="kv" style="margin-top:.6rem">'+
+      '<dt>Experience</dt><dd>'+c.years+' years in hospitality and yachting</dd>'+
+      '<dt>Strengths</dt><dd>'+esc(c.strengths)+'</dd>'+
+      '<dt>Largest group served</dt><dd>'+esc(c.largestGroup)+'</dd></dl>'+
+      '<p class="small muted" style="margin-top:.6rem">Your stewardess looks after drinks service, snacks, towels, music and guest comfort throughout the charter.</p></div>';
+  app.innerHTML =
+  '<p class="small" style="margin-bottom:1rem"><a href="'+backHash+'">← Back to '+esc(boat.name)+' — your day, time and choices are kept</a></p>'+
+  '<div class="two" style="align-items:start">'+
+    '<div class="card" style="overflow:hidden"><img src="'+c.photo+'" alt="Illustrated portrait of '+esc(publicName(c))+'" style="width:100%;height:340px;object-fit:cover;object-position:top" />'+
+    '<div style="padding:1.2rem"><h1>'+esc(publicName(c))+'</h1>'+
+    '<p style="margin:.3rem 0 .8rem"><span class="pill pill-teal">'+roleTitle+'</span> <span class="pill pill-grey">'+esc(c.city)+', '+esc(c.state)+'</span> <span class="pill pill-grey">'+lastOnlineText(c.lastOnlineMins)+'</span></p>'+
+    '<p>'+esc(c.bio)+'</p>'+
+    '<dl class="kv" style="margin-top:1rem"><dt>Hourly rate</dt><dd><strong>'+money(c.rateCents)+'</strong> · shortest booking '+c.minHours+' hours</dd>'+
+    '<dt>Languages</dt><dd>'+esc(c.languages.join(", "))+'</dd>'+
+    '<dt>Crews on</dt><dd>'+esc(boat.name)+' — <a href="'+backHash+'">book on the Vessel Page</a></dd></dl>'+
+    '<p class="small muted" style="margin-top:1rem">For privacy, public pages never show a crew member’s last name, phone number or email. Contact happens through CharterCrew and, once a charter is confirmed, on the private agreement.</p>'+
+    '</div></div>'+
+    '<div style="display:flex;flex-direction:column;gap:1.1rem">'+ roleSection +
+    '<div class="card" style="padding:1.1rem"><h3>Book '+esc(c.firstName)+' on '+esc(boat.name)+'</h3><p class="small muted" style="margin:.4rem 0 .8rem">Choose your day and time on the Vessel Page — '+esc(c.firstName)+'’s card shows live availability for the exact hours you pick.</p><a class="btn btn-primary" href="'+backHash+'">Choose crew on the Vessel Page</a></div>'+
+    '</div></div>';
+}
+</script>
+<script>
+/* ============================ E · Vessel Page ============================ */
+let vesselState = null;
+let bookingDraft = null; // { boatId, date, start, hours, guests, crewIds, sort }
+function defaultVesselState(){
+  return { date:"2026-12-20", start:600, hours:4, guests:6, sort:"recommended", selected:{ captain:null, stewardess:[] }, gallery:0, quick:{} };
+}
+function vesselStateFromParams(p){
+  const st = defaultVesselState();
+  if(p.get("date")) st.date = p.get("date");
+  if(p.get("start")) st.start = Number(p.get("start"));
+  if(p.get("hours")) st.hours = Number(p.get("hours"));
+  if(p.get("guests")) st.guests = Number(p.get("guests"));
+  if(p.get("sort")) st.sort = p.get("sort");
+  if(p.get("cap")) st.selected.captain = p.get("cap");
+  if(p.get("stew")) st.selected.stewardess = p.get("stew").split(",").filter(Boolean);
+  return st;
+}
+function vesselParams(st){
+  const p = new URLSearchParams();
+  p.set("date", st.date); p.set("start", st.start); p.set("hours", st.hours); p.set("guests", st.guests); p.set("sort", st.sort);
+  if(st.selected.captain) p.set("cap", st.selected.captain);
+  if(st.selected.stewardess.length) p.set("stew", st.selected.stewardess.join(","));
+  return p.toString();
+}
+function selectedCrewIds(st){ return (st.selected.captain?[st.selected.captain]:[]).concat(st.selected.stewardess); }
+function sortedCrew(list, st, boat){
+  const withAv = list.map(c=>({ c, av: availabilityFor(c, st.date, st.start, st.hours, st.replaceCharterId||null) }));
+  const avail = withAv.filter(x=>x.av.available), unav = withAv.filter(x=>!x.av.available);
+  const byRec = (a,b)=> a.c.lastOnlineMins - b.c.lastOnlineMins;
+  if(st.sort==="rate") avail.sort((a,b)=> a.c.rateCents - b.c.rateCents || byRec(a,b));
+  else if(st.sort==="online") avail.sort(byRec);
+  else avail.sort(byRec);
+  unav.sort(byRec);
+  return avail.concat(unav); // unavailable always last
+}
+function crewCardHTML(x, st, boat){
+  const c = x.c, av = x.av;
+  const isCap = c.role==="captain";
+  const checked = isCap ? st.selected.captain===c.id : st.selected.stewardess.includes(c.id);
+  const locked = st.locked && st.locked.includes(c.id);
+  const fee = feeFor(c, st.hours);
+  const back = vesselParams(st);
+  return '<div class="card crewcard'+(av.available?"":" unavail")+'" data-card="'+c.id+'">'+
+    '<img src="'+c.photo+'" alt="Illustrated portrait of '+esc(publicName(c))+'" />'+
+    '<div class="grow"><h3>'+esc(publicName(c))+' <span class="pill '+(isCap?"pill-teal":"pill-brass")+'">'+(isCap?"Captain":"Stewardess")+'</span>'+(locked?' <span class="pill pill-ok">Already accepted</span>':'')+'</h3>'+
+    '<div class="meta"><span><strong>'+money(c.rateCents)+'</strong>/hour</span><span>Shortest booking '+c.minHours+' h</span><span>'+c.years+' yrs experience</span><span>'+esc(c.languages.join(", "))+'</span><span>'+lastOnlineText(c.lastOnlineMins)+'</span></div>'+
+    '<p class="small" style="color:var(--ink2)">'+esc(c.bio.split(". ")[0])+'.</p>'+
+    (av.available
+      ? '<p class="small" style="margin-top:.35rem">Fee for this charter: <strong>'+money(fee)+'</strong> <span class="muted">('+money(c.rateCents)+' × '+Math.max(st.hours,c.minHours)+' h)</span></p>'
+      : '<p class="unav-note">✕ '+esc(av.reason)+(av.nextFree ? ' <span class="next">· Next free day: '+fmtDateShort(av.nextFree)+'</span>' : '')+'</p>')+
+    '<p style="margin-top:.5rem;display:flex;gap:1rem;flex-wrap:wrap"><a href="#/crew/'+c.slug+'?back='+encodeURIComponent(back)+'">View full profile</a>'+
+    '<a href="#" data-quick="'+c.id+'">'+(st.quick[c.id]?"Hide quick view":"Quick view")+'</a></p>'+
+    (st.quick[c.id] ? '<div class="quickview"><p>'+esc(c.bio)+'</p><p style="margin-top:.4rem"><strong>Strengths:</strong> '+esc(c.strengths)+(isCap? '<br><strong>Licence:</strong> '+esc(c.licenceType)+(c.licenceVerified?' · <span class="pill pill-ok">Licence verified</span>':'')+'<br><strong>Largest boat captained:</strong> '+esc(c.largestBoat) : '<br><strong>Largest group served:</strong> '+esc(c.largestGroup))+'</p></div>' : '')+
+    '</div>'+
+    '<label class="tickbox"><input type="checkbox" aria-label="Select '+esc(publicName(c))+' as your '+(isCap?"captain":"stewardess")+'" data-tick="'+c.id+'" data-role="'+c.role+'"'+(checked?" checked":"")+((!av.available||locked)?" disabled":"")+' /><span class="tl">'+(locked?"Booked":av.available?"Select":"N/A")+'</span></label>'+
+  '</div>';
+}
+function panelHTML(st, boat){
+  const ids = selectedCrewIds(st);
+  const lines = ids.map(id=>{ const c=crewById(id); return '<div class="row"><span>'+esc(publicName(c))+' <span class="muted">('+(c.role==="captain"?"Captain":"Stewardess")+')</span></span><strong>'+money(feeFor(c, st.hours))+'</strong></div>'; }).join("");
+  const total = ids.reduce((s,id)=> s + feeFor(crewById(id), st.hours), 0);
+  const ready = !!st.selected.captain;
+  return '<h3>Your charter</h3>'+
+    '<div class="row"><span>'+fmtDateShort(st.date)+'</span><strong>'+fmtTime(st.start)+' – '+fmtTime(st.start+st.hours*60)+'</strong></div>'+
+    '<div class="row"><span>'+st.hours+' hours · '+st.guests+' guests</span><span class="muted">Eastern time</span></div>'+
+    (ids.length ? lines : '<p class="small muted" style="padding:.4rem 0">No crew chosen yet. Tick a captain to start — nothing is pre-selected.</p>')+
+    '<div class="row total"><span>Total crew fees</span><span>'+money(total)+'</span></div>'+
+    '<p class="gratuity">'+GRATUITY_TEXT+'</p>'+
+    '<button class="btn btn-primary btn-block" id="continueBtn" '+(ready?"":"disabled")+'>'+(st.replaceCharterId?"Send replacement request":"Continue")+'</button>'+
+    (ready ? "" : '<p class="small muted" style="margin-top:.5rem">Choose a captain to continue. A stewardess is optional (max '+boat.stewardessLimit+').</p>')+
+    '<p class="small muted" style="margin-top:.6rem">No payment is taken now — or at any point. CharterCrew introduces you; fees are settled directly with your crew.</p>';
+}
+function renderVesselPage(){
+  const boat = boatById("boat-1");
+  const st = vesselState;
+  document.body.classList.add("has-mobilebar");
+  const startOpts = [];
+  for(let m=boat.earliestStart; m<=boat.latestFinish-60; m+=30) startOpts.push(m);
+  const hourOpts = []; for(let h=boat.minHours; h<=boat.maxHours; h++) hourOpts.push(h);
+  app.innerHTML =
+  (st.replaceCharterId ? '<div class="notice"><strong>Choosing a replacement.</strong> Your details and the crew who already accepted are saved — just pick a replacement below and send. You do not need to enter your details again.</div>' : '')+
+  trackerHTML(st.replaceCharterId?4:1, null)+
+  '<div class="vessel-head"><div>'+
+    '<div class="gallery-main"><img id="gmain" src="'+boat.photos[st.gallery].src+'" alt="'+esc(boat.photos[st.gallery].caption)+'" /></div>'+
+    '<div class="gallery-thumbs">'+boat.photos.map((p,i)=>'<button type="button" data-gal="'+i+'" class="'+(i===st.gallery?"on":"")+'" aria-label="Show photo '+(i+1)+': '+esc(p.caption)+'"><img src="'+p.src+'" alt="" /></button>').join("")+'</div>'+
+    '<p class="small muted" style="margin-top:.4rem" id="gcap">'+esc(boat.photos[st.gallery].caption)+'</p>'+
+  '</div><div>'+
+    '<h1>'+esc(boat.name)+'</h1>'+
+    '<p class="muted" style="margin:.3rem 0 .8rem">'+esc(boat.builder)+' '+esc(boat.model)+' · '+boat.year+' · hosted by Grif H.</p>'+
+    '<dl class="specgrid"><div><dt>Length</dt><dd>'+boat.lengthFt+' ft</dd></div><div><dt>Type</dt><dd>'+esc(boat.type)+'</dd></div>'+
+    '<div><dt>Guests</dt><dd>Up to '+boat.capacity+'</dd></div><div><dt>Cabins / heads</dt><dd>'+boat.cabins+' / '+boat.heads+'</dd></div>'+
+    '<div><dt>Marina</dt><dd>'+esc(boat.marina)+'</dd></div><div><dt>Location</dt><dd>'+esc(boat.city)+', '+esc(boat.state)+'</dd></div></dl>'+
+    '<p style="margin-top:.9rem">'+esc(boat.description)+'</p>'+
+  '</div></div>'+
+  '<div class="card bookbar"><div class="grid">'+
+    '<div><label for="v-date">Day</label><input type="date" id="v-date" aria-label="Charter day" value="'+st.date+'" min="2026-12-05" max="2027-06-30" /></div>'+
+    '<div><label for="v-start">Start time (ET)</label><select id="v-start" aria-label="Start time">'+startOpts.map(m=>'<option value="'+m+'"'+(m===st.start?" selected":"")+'>'+fmtTime(m)+'</option>').join("")+'</select></div>'+
+    '<div><label for="v-hours">Length</label><select id="v-hours" aria-label="Charter length">'+hourOpts.map(h=>'<option value="'+h+'"'+(h===st.hours?" selected":"")+'>'+h+' hours</option>').join("")+'</select></div>'+
+    '<div><label for="v-guests">Guests</label><select id="v-guests" aria-label="Number of guests">'+Array.from({length:boat.capacity},(_,i)=>i+1).map(n=>'<option value="'+n+'"'+(n===st.guests?" selected":"")+'>'+n+' guest'+(n>1?"s":"")+'</option>').join("")+'</select></div>'+
+    '<div><label for="v-sort">Sort crew by</label><select id="v-sort" aria-label="Sort crew by"><option value="recommended"'+(st.sort==="recommended"?" selected":"")+'>Recommended</option><option value="online"'+(st.sort==="online"?" selected":"")+'>Last online</option><option value="rate"'+(st.sort==="rate"?" selected":"")+'>Lowest hourly rate</option></select></div>'+
+  '</div><p class="small muted" style="margin-top:.6rem">Availability is checked for the exact day, start time and length you choose — change any of them and the crew list updates here, with no page reload.</p></div>'+
+  '<div class="vlayout"><div>'+
+    '<h2 style="margin-bottom:.2rem">Choose your captain <span class="small muted" style="font-family:var(--font-ui)">— pick one</span></h2>'+
+    '<p class="small muted" style="margin-bottom:.8rem">Ticking a second captain replaces the first.</p><div id="captains"></div>'+
+    '<h2 style="margin:1.4rem 0 .2rem">Choose your stewardess <span class="small muted" style="font-family:var(--font-ui)">— optional, up to '+boat.stewardessLimit+'</span></h2>'+
+    '<p class="small muted" style="margin-bottom:.8rem">A stewardess looks after drinks, snacks and guests on board.</p><div id="stewardesses"></div>'+
+    '<div class="card" style="padding:1.1rem;margin-top:1.4rem"><h3>Good to know</h3>'+
+    '<p class="small" style="margin-top:.5rem"><strong>Pick-up:</strong> '+esc(boat.pickup)+'</p>'+
+    '<p class="small" style="margin-top:.5rem"><strong>Captain standard:</strong> '+esc(boat.standardsCaptain)+'</p>'+
+    '<p class="small" style="margin-top:.5rem"><strong>Stewardess standard:</strong> '+esc(boat.standardsStewardess)+'</p>'+
+    '<h4 style="margin:.9rem 0 .3rem;font-family:var(--font-display)">House rules</h4><ul class="small" style="margin:0;padding-left:1.1rem;color:var(--ink2)">'+boat.rules.map(r=>'<li style="margin-bottom:.25rem">'+esc(r)+'</li>').join("")+'</ul></div>'+
+  '</div>'+
+  '<aside class="card panel" id="panel"></aside></div>'+
+  '<div class="mobilebar" id="mobilebar"></div>';
+  updateVesselDynamic();
+  wireVessel(boat);
+}
+function updateVesselDynamic(){
+  const boat = boatById("boat-1"); const st = vesselState;
+  // If a chosen crew member is no longer available for the current day/time
+  // (e.g. the guest changed the start time into their time off), drop the
+  // selection — their card shows the reason and the panel total follows.
+  // Crew locked into a replacement (already accepted) are never dropped.
+  const lockedIds = st.locked || [];
+  const keepIfAvailable = id => {
+    if(!id || lockedIds.includes(id)) return id;
+    return availabilityFor(crewById(id), st.date, st.start, st.hours, st.replaceCharterId||null).available ? id : null;
+  };
+  st.selected.captain = keepIfAvailable(st.selected.captain);
+  st.selected.stewardess = st.selected.stewardess.filter(id=>keepIfAvailable(id));
+  const profiles = boatCrewProfiles(boat.id);
+  const caps = profiles.filter(c=>c.role==="captain"), stews = profiles.filter(c=>c.role==="stewardess");
+  $("#captains").innerHTML = sortedCrew(caps, st, boat).map(x=>crewCardHTML(x, st, boat)).join("");
+  $("#stewardesses").innerHTML = sortedCrew(stews, st, boat).map(x=>crewCardHTML(x, st, boat)).join("");
+  $("#panel").innerHTML = panelHTML(st, boat);
+  const ids = selectedCrewIds(st);
+  const total = ids.reduce((s,id)=> s + feeFor(crewById(id), st.hours), 0);
+  $("#mobilebar").innerHTML = '<div style="flex:1"><div class="tot">'+money(total)+'</div><div class="sub">'+ids.length+' crew chosen · '+fmtDateShort(st.date)+' '+fmtTime(st.start)+'</div></div>'+
+    '<button class="btn btn-primary" id="continueBtnM" '+(st.selected.captain?"":"disabled")+'>'+(st.replaceCharterId?"Send replacement":"Continue")+'</button>';
+  const go1 = $("#continueBtn"), go2 = $("#continueBtnM");
+  if(go1) go1.addEventListener("click", vesselContinue);
+  if(go2) go2.addEventListener("click", vesselContinue);
+  wireTicks(boat);
+}
+function wireTicks(boat){
+  const st = vesselState;
+  $$("[data-tick]").forEach(box=>{
+    box.addEventListener("change", ()=>{
+      const id = box.getAttribute("data-tick"), role = box.getAttribute("data-role");
+      if(role==="captain"){
+        st.selected.captain = box.checked ? id : null; // a second captain replaces the first
+      } else {
+        if(box.checked){
+          if(st.selected.stewardess.length >= boat.stewardessLimit){ toast("This boat allows up to "+boat.stewardessLimit+" stewardesses per charter."); updateVesselDynamic(); return; }
+          st.selected.stewardess.push(id);
+        } else st.selected.stewardess = st.selected.stewardess.filter(x=>x!==id);
+      }
+      updateVesselDynamic();
+    });
+  });
+  $$("[data-quick]").forEach(a=>a.addEventListener("click", e=>{
+    e.preventDefault();
+    const id = a.getAttribute("data-quick");
+    vesselState.quick[id] = !vesselState.quick[id];
+    updateVesselDynamic();
+  }));
+}
+function wireVessel(boat){
+  const st = vesselState;
+  $$("[data-gal]").forEach(btn=>btn.addEventListener("click", ()=>{
+    st.gallery = Number(btn.getAttribute("data-gal"));
+    $("#gmain").src = boat.photos[st.gallery].src;
+    $("#gmain").alt = boat.photos[st.gallery].caption;
+    $("#gcap").textContent = boat.photos[st.gallery].caption;
+    $$("[data-gal]").forEach(b=>b.classList.toggle("on", Number(b.getAttribute("data-gal"))===st.gallery));
+  }));
+  const recheck = ()=>{ updateVesselDynamic(); };
+  $("#v-date").addEventListener("change", e=>{ if(e.target.value){ st.date = e.target.value; recheck(); } });
+  $("#v-start").addEventListener("change", e=>{ st.start = Number(e.target.value); recheck(); });
+  $("#v-hours").addEventListener("change", e=>{ st.hours = Number(e.target.value); recheck(); });
+  $("#v-guests").addEventListener("change", e=>{ st.guests = Number(e.target.value); recheck(); });
+  $("#v-sort").addEventListener("change", e=>{ st.sort = e.target.value; recheck(); });
+}
+function vesselContinue(){
+  const st = vesselState; const boat = boatById("boat-1");
+  if(!st.selected.captain){ toast("Choose a captain first."); return; }
+  // Re-check availability at the moment of continuing (holds may have appeared).
+  for(const id of selectedCrewIds(st)){
+    const av = availabilityFor(crewById(id), st.date, st.start, st.hours, st.replaceCharterId||null);
+    if(!av.available){ toast(publicName(crewById(id))+" is no longer available for that time: "+av.reason); updateVesselDynamic(); return; }
+  }
+  bookingDraft = { boatId: boat.id, date: st.date, start: st.start, hours: st.hours, guests: st.guests, crewIds: selectedCrewIds(st), sort: st.sort, replaceCharterId: st.replaceCharterId||null };
+  if(st.replaceCharterId){ sendReplacement(); return; }
+  go("#/book/details");
+}
+</script>
+<script>
+/* ============================ J · Agreement renderer ============================
+   One template. The draft (G-5) is this document with phone numbers
+   withheld; the final PDF (J) is rendered from the stored charter
+   record, never from live profile data. */
+function agreementHTML(ch, opts){
+  opts = opts || {};
+  const boat = boatById(ch.boatId);
+  const showPhones = !!opts.phones;
+  const rows = boatCrewProfiles(boat.id).map(c=>{
+    // Declined/lapsed entries stay on the charter record but are NOT engaged:
+    // only the crew who accepted (or are on the draft) are "Selected".
+    const cc = ch.crew.find(x=>x.crewId===c.id && x.status!=="declined" && x.status!=="lapsed");
+    const sel = !!cc;
+    const fee = cc ? cc.feeCents : feeFor(c, ch.hours);
+    return '<tr><td>'+esc(publicName(c))+'</td><td>'+(c.role==="captain"?"Captain":"Stewardess")+'</td>'+
+      '<td>'+(sel? '<strong>Selected</strong>' : 'Not selected')+'</td>'+
+      '<td>'+(sel ? money(fee) : '—')+'</td>'+
+      '<td>'+(sel ? (showPhones ? esc(c.phone) : 'Withheld until the charter is confirmed') : '—')+'</td></tr>';
+  }).join("");
+  const selNames = ch.crew.filter(cc=>cc.status!=="declined"&&cc.status!=="lapsed").map(cc=>publicName(crewById(cc.crewId))).join(", ");
+  const wm = opts.example ? '<div class="watermark"><span>EXAMPLE</span></div>' : (opts.draft ? '<div class="watermark"><span style="color:rgba(14,124,123,.14)">DRAFT</span></div>' : '');
+  return '<div class="pdfsheet">'+wm+
+  '<p style="text-align:center;font-size:.8rem;letter-spacing:.12em;color:#5a6d75">CHARTERCREW · CREW AGREEMENT</p>'+
+  '<h1>Captain &amp; Crew Agreement</h1>'+
+  '<p style="text-align:center">Template '+AGREEMENT_VERSION+'</p>'+
+  '<h2>1. The charter</h2>'+
+  '<table><tbody>'+
+  '<tr><td style="width:170px"><strong>Vessel</strong></td><td>'+esc(boat.name)+' — '+esc(boat.builder)+' '+esc(boat.model)+', '+boat.lengthFt+' ft</td></tr>'+
+  '<tr><td><strong>Date &amp; time</strong></td><td>'+fmtDate(ch.date)+', '+fmtTime(ch.start)+' – '+fmtTime(ch.start+ch.hours*60)+' (Eastern)</td></tr>'+
+  '<tr><td><strong>Pick-up</strong></td><td>'+esc(boat.pickup)+'</td></tr>'+
+  '<tr><td><strong>Guests</strong></td><td>'+ch.guests+' guests</td></tr>'+
+  '<tr><td><strong>Guest (charterer)</strong></td><td>'+esc(ch.guestName)+'</td></tr>'+
+  '</tbody></table>'+
+  '<h2>2. Crew engaged for this charter</h2>'+
+  '<table><thead><tr><th>Crew member</th><th>Role</th><th>Status</th><th>Fee</th><th>Phone</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+  '<p>Only the crew marked <strong>Selected</strong> are engaged under this agreement. Phone numbers are shown for the selected crew only'+(showPhones?'.':' and are withheld on draft copies.')+'</p>'+
+  '<h2>3. Terms</h2>'+
+  '<p>3.1 The captain has final authority on all matters of safety, navigation and whether the charter proceeds in the weather on the day. The captain’s decision is final and is not a breach of this agreement.</p>'+
+  '<p>3.2 Crew fees above are the agreed fees for this charter. CharterCrew is an introduction service only: it takes no payment, holds no funds and is not a party to the charter itself. Fees are settled directly between the guest and each crew member.</p>'+
+  '<p>3.3 Gratuity is not included in any figure in this agreement and is entirely at the guest’s discretion, paid directly to the crew.</p>'+
+  '<p>3.4 The guest confirms the statements agreed when booking: they are responsible for their party, will follow the boat’s house rules, and understand the selected crew ('+esc(selNames)+') are independent professionals engaged for this charter.</p>'+
+  '<p>3.5 Neither party signs this agreement online. Signatures below are made in ink on the day of the charter; no signed copy is stored by CharterCrew.</p>'+
+  '<h2>4. Signatures (sign in ink on the day)</h2>'+
+  '<div class="two" style="gap:2rem"><div><div class="sigline"></div><p class="sigcap">Guest — '+esc(ch.guestName)+'</p><div class="sigline"></div><p class="sigcap">Date</p></div>'+
+  '<div>'+ch.crew.filter(cc=>cc.status!=="declined"&&cc.status!=="lapsed").map(cc=>'<div class="sigline"></div><p class="sigcap">'+esc(publicName(crewById(cc.crewId)))+' — '+(crewById(cc.crewId).role==="captain"?"Captain":"Stewardess")+'</p>').join("")+'</div></div>'+
+  '<p style="margin-top:1.6rem;font-size:.8rem;color:#5a6d75">Generated from charter record '+esc(ch.id.toUpperCase())+' · Wording snapshot stored on the record · CharterCrew pilot — no payment is requested by this document.</p>'+
+  '</div>';
+}
+
+/* ============================ G · Guest details ============================ */
+function renderGuestDetails(){
+  if(!bookingDraft){ go("#/vessel"); return; }
+  const d = bookingDraft; const boat = boatById(d.boatId);
+  const crew = d.crewIds.map(crewById);
+  const total = d.crewIds.reduce((s,id)=> s + feeFor(crewById(id), d.hours), 0);
+  const crewNames = crew.map(publicName).join(" and ");
+  app.innerHTML = trackerHTML(2, null)+
+  pageHead("Step 2 of 4 · Your details", "Who is chartering "+boat.name+"?",
+    "You do not need an account. We ask for your legal name and contact details so your crew know who they are meeting, and so we can send your confirmation and private status link.")+
+  '<div class="two" style="align-items:start"><div class="card formcard">'+
+  '<form id="gform" novalidate>'+
+  '<div class="field"><label for="g-name">Full legal name</label><input type="text" id="g-name" placeholder="e.g. Jordan Ellis Parker" autocomplete="name" /><p class="err">Enter your full legal name — first and last name, as it appears on your ID.</p><p class="hint">Why we ask: your legal name goes on the crew agreement your captain carries.</p></div>'+
+  '<div class="field"><label for="g-email">Email address</label><input type="email" id="g-email" placeholder="you@example.com" autocomplete="email" /><p class="err">Enter a valid email address — your confirmation and status link are sent here.</p><p class="hint">Why we ask: your confirmation, the agreement PDF and any change of plan are emailed to this address.</p></div>'+
+  '<div class="field"><label for="g-mobile">Mobile number</label><input type="tel" id="g-mobile" placeholder="(954) 555-0100" autocomplete="tel" /><p class="err">Enter a valid mobile number so your crew can reach you on the day.</p><p class="hint">Why we ask: your captain uses this number only for this charter — finding you at the dock, weather changes, running late.</p></div>'+
+  '<div class="field"><label class="checkline" id="ck1wrap"><input type="checkbox" id="g-terms" aria-label="I agree to the CharterCrew pilot terms" /><span>'+TERMS_WORDING+'</span></label><p class="err" id="ck1err" style="display:none;color:var(--bad);font-weight:600;font-size:.82rem;margin-top:.3rem">Please tick to confirm you agree to the pilot terms.</p></div>'+
+  '<div class="field"><label class="checkline" id="ck2wrap"><input type="checkbox" id="g-state" aria-label="I understand the crew statements" /><span>I understand that <strong>'+esc(crewNames)+'</strong> are the crew I have chosen for this charter, that each of them must accept before the charter is confirmed, and that if one of them declines I can choose a replacement without re-entering my details.</span></label><p class="err" id="ck2err" style="display:none;color:var(--bad);font-weight:600;font-size:.82rem;margin-top:.3rem">Please tick to confirm you understand.</p></div>'+
+  '<button class="btn btn-primary btn-block" type="submit">Continue to the draft agreement</button>'+
+  '<p class="small muted" style="margin-top:.7rem">Nothing is sent to the crew yet — the next step shows you the draft agreement first.</p>'+
+  '</form></div>'+
+  '<aside class="card panel" style="position:sticky"><h3>Your charter</h3>'+
+  '<div class="row"><span>'+fmtDateShort(d.date)+'</span><strong>'+fmtTime(d.start)+' – '+fmtTime(d.start+d.hours*60)+'</strong></div>'+
+  '<div class="row"><span>'+d.hours+' hours · '+d.guests+' guests</span><span class="muted">ET</span></div>'+
+  crew.map(c=>'<div class="row"><span>'+esc(publicName(c))+' <span class="muted">('+(c.role==="captain"?"Captain":"Stewardess")+')</span></span><strong>'+money(feeFor(c,d.hours))+'</strong></div>').join("")+
+  '<div class="row total"><span>Total crew fees</span><span>'+money(total)+'</span></div>'+
+  '<p class="gratuity">'+GRATUITY_TEXT+'</p>'+
+  '<p class="small"><a href="#/vessel?'+vesselParams({date:d.date,start:d.start,hours:d.hours,guests:d.guests,sort:d.sort,selected:{captain:(crew.find(c=>c.role==="captain")||{}).id||null, stewardess:crew.filter(c=>c.role==="stewardess").map(c=>c.id)}})+'">← Change day, time or crew</a></p>'+
+  '</aside></div>';
+  $("#gform").addEventListener("submit", e=>{
+    e.preventDefault();
+    let ok = true;
+    $$(".field", e.target).forEach(f=>f.classList.remove("invalid"));
+    $("#ck1wrap").classList.remove("invalid"); $("#ck2wrap").classList.remove("invalid");
+    $("#ck1err").style.display="none"; $("#ck2err").style.display="none";
+    const name = $("#g-name").value.trim(), email = $("#g-email").value.trim(), mobile = $("#g-mobile").value.trim();
+    if(name.split(/\s+/).length<2){ $("#g-name").closest(".field").classList.add("invalid"); ok=false; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("#g-email").closest(".field").classList.add("invalid"); ok=false; }
+    if(mobile.replace(/\D/g,"").length<10){ $("#g-mobile").closest(".field").classList.add("invalid"); ok=false; }
+    if(!$("#g-terms").checked){ $("#ck1wrap").classList.add("invalid"); $("#ck1err").style.display="block"; ok=false; }
+    if(!$("#g-state").checked){ $("#ck2wrap").classList.add("invalid"); $("#ck2err").style.display="block"; ok=false; }
+    if(!ok){ toast("A few details need attention — see the messages under each field."); return; }
+    bookingDraft.guest = { name, email, mobile };
+    bookingDraft.wording = { terms: TERMS_WORDING, statementsCrew: crew.map(c=>c.id) };
+    go("#/book/draft");
+  });
+}
+
+/* ============================ G · Draft agreement ============================ */
+function renderDraft(){
+  if(!bookingDraft || !bookingDraft.guest){ go("#/vessel"); return; }
+  const d = bookingDraft;
+  const ch = { id:"draft", boatId:d.boatId, date:d.date, start:d.start, hours:d.hours, guests:d.guests,
+    guestName:d.guest.name, status:"draft",
+    crew: d.crewIds.map(id=>({ crewId:id, feeCents: feeFor(crewById(id), d.hours), status:"draft" })) };
+  app.innerHTML = trackerHTML(3, null)+
+  pageHead("Step 3 of 4 · Draft agreement", "Check the draft agreement",
+    "This is the exact agreement your crew will receive if everyone accepts — with phone numbers withheld, as they are on every draft. Nothing has been sent yet.")+
+  agreementHTML(ch, { draft:true, phones:false })+
+  '<div style="max-width:820px;margin:1.2rem auto 0;display:flex;gap:.7rem;flex-wrap:wrap">'+
+  '<button class="btn btn-primary" id="sendBtn" style="flex:1">Send requests to my crew</button>'+
+  '<a class="btn btn-ghost" href="#/book/details">Back to my details</a></div>'+
+  '<p class="small muted" style="max-width:820px;margin:.7rem auto 0">Sending creates one request per crew member, holds their time on every boat until they reply or the reply limit passes, and emails each of them a private Accept / Decline link.</p>';
+  $("#sendBtn").addEventListener("click", sendRequests);
+}
+
+/* ============================ H · Sending requests ============================ */
+function replyDeadlineHours(ch){
+  // Admin setting: 24h normally, shorter (6h) for charters starting within two days.
+  const daysUntil = Math.round((parseDate(ch.date) - parseDate("2026-12-04"))/86400000);
+  return daysUntil <= 2 ? DB.settings.replyLimitNearHours : DB.settings.replyLimitHours;
+}
+function crewRequestEmail(ch, cc){
+  const c = crewById(cc.crewId); const boat = boatById(ch.boatId);
+  const hrs = replyDeadlineHours(ch);
+  sendEmail(c.email, "charter-request",
+    "Charter request: "+boat.name+", "+fmtDateShort(ch.date)+" at "+fmtTime(ch.start),
+    '<p>Hi '+esc(c.firstName)+',</p><p><strong>'+esc(ch.guestName)+'</strong> has requested you as '+(c.role==="captain"?"captain":"stewardess")+' for a charter on <strong>'+esc(boat.name)+'</strong>.</p>'+
+    '<p><strong>When:</strong> '+fmtDate(ch.date)+', '+fmtTime(ch.start)+' – '+fmtTime(ch.start+ch.hours*60)+' (Eastern)<br><strong>Guests:</strong> '+ch.guests+'<br><strong>Pick-up:</strong> '+esc(boat.pickup)+'<br><strong>Your fee:</strong> '+money(cc.feeCents)+'</p>'+
+    '<p>Your time is <strong>held</strong> on every boat while this request is open. Please reply within '+hrs+' hours — after that the request lapses and the time is released. These buttons work once, with no sign-in.</p>',
+    ch.id, [ { label:"Accept this charter", hash:"#/reply/"+cc.token+"/accept" }, { label:"Decline", hash:"#/reply/"+cc.token+"/decline" } ]);
+}
+function sendRequests(){
+  const d = bookingDraft; const boat = boatById(d.boatId);
+  const id = "ch-"+(++DB.seq.charter);
+  const ch = { id, boatId:d.boatId, date:d.date, start:d.start, hours:d.hours, guests:d.guests,
+    guestName:d.guest.name, guestEmail:d.guest.email, guestMobile:d.guest.mobile,
+    status:"awaiting-replies", createdAt:"4 Dec 2026, 9:41 AM ET", templateVersion:AGREEMENT_VERSION,
+    wording: d.wording,
+    shownCrew: boatCrewProfiles(boat.id).map((c,i)=>{ const av = availabilityFor(c, d.date, d.start, d.hours, null); return { crewId:c.id, available:av.available, reasonCode:av.code, position:i+1 }; }),
+    crew: d.crewIds.map(cid=>({ crewId:cid, feeCents: feeFor(crewById(cid), d.hours), status:"waiting", token:"tok-"+(DB.seq.token++)+"-"+cid, respondedAt:null })),
+    events: [] };
+  DB.charters.unshift(ch);
+  logEvent(id, "charter-created", "Guest", "Charter created from the Vessel Page. Crew chosen: "+ch.crew.map(cc=>publicName(crewById(cc.crewId))).join(", ")+".");
+  logEvent(id, "requests-sent", "System", "Requests sent to "+ch.crew.length+" crew. Time held for each of them until reply or the "+replyDeadlineHours(ch)+"h reply limit.");
+  ch.crew.forEach(cc=>crewRequestEmail(ch, cc));
+  sendEmail(ch.guestEmail, "guest-confirmation", "Your charter requests are sent — "+boat.name+", "+fmtDateShort(ch.date),
+    '<p>Hi '+esc(ch.guestName.split(" ")[0])+',</p><p>Your requests are with your crew for <strong>'+esc(boat.name)+'</strong> on '+fmtDate(ch.date)+' at '+fmtTime(ch.start)+'.</p><p>Follow the replies on your private status page — no account needed, keep this link private:</p>',
+    id, [ { label:"Open my charter status page", hash:"#/status/"+id } ]);
+  sendEmail("grif@chartercrew.test", "owner-notification", "New charter requests — "+boat.name+", "+fmtDateShort(ch.date),
+    '<p>Hi Grif,</p><p>Guest <strong>'+esc(ch.guestName)+'</strong> has sent charter requests for <strong>'+esc(boat.name)+'</strong> on '+fmtDate(ch.date)+' at '+fmtTime(ch.start)+'.</p><p>Crew requested: '+ch.crew.map(cc=>esc(publicName(crewById(cc.crewId)))).join(", ")+'.</p><p>You will be emailed again when the charter is confirmed and the agreement PDF is issued.</p>',
+    id, []);
+  bookingDraft = null;
+  go("#/book/confirmed/"+id);
+}
+function renderConfirmed(id){
+  const ch = DB.charters.find(c=>c.id===id);
+  if(!ch){ go("#/vessel"); return; }
+  const boat = boatById(ch.boatId);
+  app.innerHTML = trackerHTML(4, ch)+
+  '<div class="center-narrow" style="max-width:640px"><div class="card formcard" style="text-align:center">'+
+  '<p style="font-size:2rem" aria-hidden="true">✓</p><h2>Requests sent</h2>'+
+  '<p class="sub" style="margin-bottom:1rem">Your charter on <strong>'+esc(boat.name)+'</strong>, '+fmtDate(ch.date)+' at '+fmtTime(ch.start)+', is waiting on replies from '+ch.crew.map(cc=>esc(publicName(crewById(cc.crewId)))).join(" and ")+'.</p>'+
+  '<p class="small" style="text-align:left">Each crew member has '+replyDeadlineHours(ch)+' hours to accept or decline. Their time is held for you meanwhile. When everyone accepts, your charter is confirmed and the same agreement PDF is emailed to you and to each of them. If anyone declines, you can pick a replacement here without re-entering your details.</p>'+
+  '<div class="notice teal" style="text-align:left;margin-top:1rem"><strong>Your private status link</strong><br><span style="word-break:break-all">chartercrew.com/status/'+ch.id+'</span><br><span class="small">It is also in the confirmation email we just sent to '+esc(ch.guestEmail)+'.</span></div>'+
+  '<a class="btn btn-primary btn-block" href="#/status/'+ch.id+'">Open my status page</a>'+
+  '<a class="btn btn-ghost btn-block" href="#/inbox" style="margin-top:.5rem">See the request emails in the prototype inbox</a>'+
+  '</div></div>';
+}
+
+/* ============================ H · Reply pages ============================ */
+function findByToken(token){
+  for(const ch of DB.charters){ const cc = ch.crew.find(x=>x.token===token); if(cc) return { ch, cc }; }
+  return null;
+}
+function renderReply(token, action){
+  const found = findByToken(token);
+  if(!found){ app.innerHTML = '<div class="center-narrow"><div class="card formcard"><h2>Link not recognised</h2><p class="sub">This reply link is not valid. Reply links are private — use the exact link in your request email.</p></div></div>'; return; }
+  const { ch, cc } = found; const c = crewById(cc.crewId); const boat = boatById(ch.boatId);
+  if(cc.status !== "waiting"){
+    app.innerHTML = '<div class="center-narrow"><div class="card formcard" style="text-align:center"><h2>Already answered</h2>'+
+    '<p class="sub">You have already answered this request — you '+(cc.status==="accepted"?"accepted":cc.status==="declined"?"declined":"let it lapse")+' the charter on '+esc(boat.name)+', '+fmtDate(ch.date)+'.</p>'+
+    '<p class="small muted">Reply links work once. A second click changes nothing — your first answer stands. Answered '+esc(cc.respondedAt||"")+'.</p></div></div>';
+    return;
+  }
+  const verb = action==="accept" ? "Accept" : "Decline";
+  app.innerHTML = '<div class="center-narrow"><div class="card formcard">'+
+  '<h2>'+verb+' this charter?</h2>'+
+  '<p class="sub">No sign-in needed — this private link is yours alone and works once.</p>'+
+  '<dl class="kv"><dt>Vessel</dt><dd>'+esc(boat.name)+'</dd><dt>When</dt><dd>'+fmtDate(ch.date)+', '+fmtTime(ch.start)+' – '+fmtTime(ch.start+ch.hours*60)+' ET</dd>'+
+  '<dt>Your role</dt><dd>'+(c.role==="captain"?"Captain":"Stewardess")+'</dd><dt>Your fee</dt><dd><strong>'+money(cc.feeCents)+'</strong></dd>'+
+  '<dt>Guests</dt><dd>'+ch.guests+'</dd><dt>Pick-up</dt><dd>'+esc(boat.pickup)+'</dd></dl>'+
+  '<div style="display:flex;gap:.7rem;margin-top:1.2rem;flex-wrap:wrap"><button class="btn '+(action==="accept"?"btn-primary":"btn-danger")+'" id="replyBtn" style="flex:1">'+verb+' the charter</button>'+
+  '<a class="btn btn-ghost" href="#/inbox">Not now</a></div>'+
+  '<p class="small muted" style="margin-top:.8rem">'+(action==="accept" ? "Accepting releases your hold into a firm booking. When every chosen crew member has accepted, the guest and each of you receive the agreement PDF." : "Declining releases your held time straight away. The guest is emailed and can choose a replacement — no agreement PDF is issued for a declined charter.")+'</p>'+
+  '</div></div>';
+  $("#replyBtn").addEventListener("click", ()=>answerRequest(ch, cc, action==="accept"));
+}
+function answerRequest(ch, cc, accepted){
+  const c = crewById(cc.crewId); const boat = boatById(ch.boatId);
+  cc.status = accepted ? "accepted" : "declined";
+  cc.respondedAt = "4 Dec 2026, 9:52 AM ET";
+  logEvent(ch.id, accepted?"crew-accepted":"crew-declined", publicName(c), publicName(c)+" "+(accepted?"accepted":"declined")+" the request. Hold "+(accepted?"converted to a booking":"released")+".");
+  if(!accepted){
+    if(ch.status!=="confirmed"){
+      ch.status = "needs-replacement";
+      sendEmail(ch.guestEmail, "guest-declined", publicName(c)+" cannot make your charter — choose a replacement",
+        '<p>Hi '+esc(ch.guestName.split(" ")[0])+',</p><p><strong>'+esc(publicName(c))+'</strong> has declined your charter on <strong>'+esc(boat.name)+'</strong>, '+fmtDate(ch.date)+'.</p><p><strong>No agreement PDF has been issued.</strong> The good news: your details and the rest of your crew are saved. Open your status page and choose a replacement — you will not have to enter your details again.</p>',
+        ch.id, [ { label:"Choose a replacement", hash:"#/status/"+ch.id } ]);
+      logEvent(ch.id, "guest-notified", "System", "Guest emailed about the decline. No PDF issued. Charter now needs a replacement.");
+    }
+  } else if(ch.status!=="confirmed" && ch.crew.filter(x=>x.status!=="declined"&&x.status!=="lapsed").every(x=>x.status==="accepted")){
+    // Engaged crew = everyone except declined/lapsed entries, which stay on
+    // the record for history but no longer count toward confirmation once a
+    // replacement has been requested.
+    confirmCharter(ch);
+  }
+  renderReply(cc.token, accepted?"accept":"decline-done");
+  if(accepted) toast("Thank you — you accepted the charter on "+boat.name+".");
+  else toast("You declined the charter. Your time has been released.");
+  // Re-render into the answered state:
+  cc._justAnswered = true;
+  app.innerHTML = '<div class="center-narrow"><div class="card formcard" style="text-align:center"><p style="font-size:2rem" aria-hidden="true">'+(accepted?"✓":"✕")+'</p><h2>'+(accepted?"Charter accepted":"Charter declined")+'</h2>'+
+  '<p class="sub">'+(accepted
+    ? (ch.status==="confirmed" ? "Everyone has accepted — the charter is confirmed and the agreement PDF has been emailed to the guest and to each selected crew member." : "Your acceptance is recorded. The charter confirms as soon as the rest of the chosen crew accept.")
+    : "Your decline is recorded and your held time has been released. The guest has been emailed and can choose a replacement.")+'</p>'+
+  '<p class="small muted">Open this same link again and it will say “already answered” — reply links work once.</p>'+
+  '<a class="btn btn-ghost" href="#/inbox" style="margin-top:.6rem">Back to the inbox</a></div></div>';
+}
+function confirmCharter(ch){
+  const boat = boatById(ch.boatId);
+  ch.status = "confirmed";
+  logEvent(ch.id, "charter-confirmed", "System", "All chosen crew accepted. Charter confirmed. Agreement PDF ("+AGREEMENT_VERSION+") generated from the stored record and emailed.");
+  const pdfLink = { label:"View / download the agreement PDF", hash:"#/agreement/"+ch.id };
+  sendEmail(ch.guestEmail, "agreement-pdf", "Your charter is confirmed — agreement attached",
+    '<p>Hi '+esc(ch.guestName.split(" ")[0])+',</p><p>Everyone accepted — your charter on <strong>'+esc(boat.name)+'</strong>, '+fmtDate(ch.date)+' at '+fmtTime(ch.start)+', is <strong>confirmed</strong>.</p><p>The Crew Agreement PDF is attached to this email. It lists every crew member on the boat, marks your chosen crew as selected, and shows phone numbers for your chosen crew only.</p>',
+    ch.id, [ pdfLink ]);
+  ch.crew.filter(cc=>cc.status==="accepted").forEach(cc=>{
+    const c = crewById(cc.crewId);
+    sendEmail(c.email, "agreement-pdf", "Charter confirmed — your agreement PDF",
+      '<p>Hi '+esc(c.firstName)+',</p><p>The charter on <strong>'+esc(boat.name)+'</strong>, '+fmtDate(ch.date)+' at '+fmtTime(ch.start)+', is confirmed. Your Crew Agreement PDF is attached — the same copy the guest received.</p>',
+      ch.id, [ pdfLink ]);
+  });
+  sendEmail("grif@chartercrew.test", "owner-confirmed", "Charter confirmed — "+boat.name+", "+fmtDateShort(ch.date),
+    '<p>Hi Grif,</p><p>The charter on <strong>'+esc(boat.name)+'</strong> on '+fmtDate(ch.date)+' at '+fmtTime(ch.start)+' is confirmed.</p><p>Crew: '+ch.crew.map(cc=>esc(publicName(crewById(cc.crewId)))).join(", ")+'.</p><p>The agreement PDF is attached.</p>',
+    ch.id, [ pdfLink ]);
+}
+/* Lapse: treated exactly like a decline (H-5). */
+function lapseRequest(ch, cc){
+  const c = crewById(cc.crewId); const boat = boatById(ch.boatId);
+  cc.status = "lapsed"; cc.respondedAt = "Deadline passed";
+  logEvent(ch.id, "crew-lapsed", "System (lapse job)", publicName(c)+" did not reply within "+replyDeadlineHours(ch)+" hours. Treated as a decline; hold released.");
+  if(ch.status!=="confirmed"){
+    ch.status = "needs-replacement";
+    sendEmail(ch.guestEmail, "guest-lapsed", publicName(c)+" did not reply in time — choose a replacement",
+      '<p>Hi '+esc(ch.guestName.split(" ")[0])+',</p><p><strong>'+esc(publicName(c))+'</strong> did not reply to your charter request for <strong>'+esc(boat.name)+'</strong>, '+fmtDate(ch.date)+', within the reply limit, so the request has lapsed and is treated as a decline.</p><p><strong>No agreement PDF has been issued.</strong> Your details are saved — choose a replacement from your status page.</p>',
+      ch.id, [ { label:"Choose a replacement", hash:"#/status/"+ch.id } ]);
+  }
+}
+function sendReplacement(){
+  const st = vesselState; const ch = DB.charters.find(c=>c.id===st.replaceCharterId);
+  if(!ch) { go("#/vessel"); return; }
+  const boat = boatById(ch.boatId);
+  const liveIds = ch.crew.filter(cc=>cc.status==="accepted"||cc.status==="waiting").map(cc=>cc.crewId);
+  const newIds = selectedCrewIds(st).filter(id=>!liveIds.includes(id));
+  if(!newIds.length){ toast("Pick a replacement crew member first."); return; }
+  ch.date = st.date; ch.start = st.start; ch.hours = st.hours; ch.guests = st.guests;
+  newIds.forEach(id=>{
+    const cc = { crewId:id, feeCents: feeFor(crewById(id), st.hours), status:"waiting", token:"tok-"+(DB.seq.token++)+"-"+id, respondedAt:null };
+    const ix = ch.crew.findIndex(x=>x.crewId===id);
+    if(ix>=0) ch.crew[ix] = cc; else ch.crew.push(cc);
+    crewRequestEmail(ch, cc);
+    logEvent(ch.id, "replacement-requested", "Guest", "Replacement requested: "+publicName(crewById(id))+" for "+fmtDate(ch.date)+" at "+fmtTime(ch.start)+". Guest details were not re-entered.");
+  });
+  ch.status = "awaiting-replies";
+  logEvent(ch.id, "requests-sent", "System", "Replacement request(s) sent. Previously accepted crew remain accepted.");
+  vesselState = null;
+  toast("Replacement request sent.");
+  go("#/status/"+ch.id);
+}
+</script>
+<script>
+/* ============================ H · Guest status page ============================ */
+function statusPill(s){
+  return { "awaiting-replies":'<span class="pill pill-warn">Awaiting replies</span>',
+    "confirmed":'<span class="pill pill-ok">Confirmed</span>',
+    "needs-replacement":'<span class="pill pill-bad">Needs a replacement</span>',
+    "cancelled":'<span class="pill pill-grey">Cancelled by guest</span>',
+    "draft":'<span class="pill pill-grey">Draft</span>' }[s] || '<span class="pill pill-grey">'+esc(s)+'</span>';
+}
+function crewStatusPill(s){
+  return { waiting:'<span class="pill pill-warn">Waiting for reply</span>', accepted:'<span class="pill pill-ok">Accepted</span>',
+    declined:'<span class="pill pill-bad">Declined</span>', lapsed:'<span class="pill pill-grey">No reply — lapsed</span>', draft:'<span class="pill pill-grey">Draft</span>' }[s] || esc(s);
+}
+function renderStatus(id){
+  const ch = DB.charters.find(c=>c.id===id);
+  if(!ch){ app.innerHTML = '<div class="center-narrow"><div class="card formcard"><h2>Status link not found</h2><p class="sub">This private status link does not match a charter. Check the link in your confirmation email.</p></div></div>'; return; }
+  const boat = boatById(ch.boatId);
+  const step = ch.status==="confirmed" ? 5 : 4;
+  const waiting = ch.crew.filter(cc=>cc.status==="waiting");
+  const problem = ch.crew.filter(cc=>cc.status==="declined"||cc.status==="lapsed");
+  app.innerHTML = trackerHTML(step>4?4:step, ch)+
+  pageHead("Private status page · keep this link to yourself", "Your charter on "+boat.name,
+    fmtDate(ch.date)+" · "+fmtTime(ch.start)+" – "+fmtTime(ch.start+ch.hours*60)+" ET · "+ch.guests+" guests · Charter ref "+ch.id.toUpperCase())+
+  '<div class="two" style="align-items:start"><div class="card formcard">'+
+    '<h3 style="margin-bottom:.6rem">Charter status: '+statusPill(ch.status)+'</h3>'+
+    '<div class="tablewrap"><table><thead><tr><th>Crew</th><th>Role</th><th>Fee</th><th>Reply</th></tr></thead><tbody>'+
+    ch.crew.map(cc=>{ const c=crewById(cc.crewId); return '<tr><td><strong>'+esc(publicName(c))+'</strong></td><td>'+(c.role==="captain"?"Captain":"Stewardess")+'</td><td>'+money(cc.feeCents)+'</td><td>'+crewStatusPill(cc.status)+(cc.respondedAt?'<br><span class="tiny muted">'+esc(cc.respondedAt)+'</span>':'')+'</td></tr>'; }).join("")+
+    '</tbody></table></div>'+
+    (ch.status==="confirmed"
+      ? '<div class="notice ok" style="margin-top:1rem">Everyone accepted — your charter is confirmed and the agreement PDF has been emailed to you and to each selected crew member.</div><a class="btn btn-primary" href="#/agreement/'+ch.id+'">View the agreement PDF</a>'
+      : ch.status==="needs-replacement"
+      ? '<div class="notice bad" style="margin-top:1rem"><strong>'+problem.map(cc=>esc(publicName(crewById(cc.crewId)))).join(", ")+'</strong> '+(problem.length>1?"are":"is")+' not available, so no agreement PDF has been issued. Your details and your other crew are saved — choose a replacement now, no forms to refill.</div><a class="btn btn-primary" href="#/replace/'+ch.id+'">Choose a replacement</a>'
+      : ch.status==="cancelled"
+      ? '<div class="notice" style="margin-top:1rem">You cancelled this charter. Any held time was released straight away and your crew were emailed.</div>'
+      : '<p class="small muted" style="margin-top:1rem">Waiting on: '+waiting.map(cc=>esc(publicName(crewById(cc.crewId)))).join(", ")+'. Each has '+replyDeadlineHours(ch)+' hours from when the request was sent. This page updates as replies come in.</p>'+
+        '<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem"><button class="btn btn-ghost btn-sm" id="refreshBtn">Refresh status</button>'+
+        (waiting.length? '<button class="btn btn-ghost btn-sm" id="lapseBtn">Simulate the reply deadline passing</button>' : '')+'</div>'+
+        '<p class="tiny muted" style="margin-top:.4rem">Prototype only: in the live build a server job lapses requests automatically every few minutes.</p>')+
+    (ch.status!=="cancelled" && ch.status!=="confirmed" ? '<hr class="divider"><button class="btn btn-danger btn-sm" id="cancelBtn">Cancel this charter</button> <span class="small muted">Cancelling releases all held time and emails your crew.</span>' : '')+
+  '</div>'+
+  '<div class="card formcard"><h3 style="margin-bottom:.6rem">What has happened</h3><ul class="timeline">'+
+    ch.events.map(ev=>'<li><span class="dot"></span><span><strong>'+esc(ev.type.replace(/-/g," "))+ '</strong> — '+esc(ev.detail)+'</span><span class="when">'+esc(ev.at)+'</span></li>').join("")+
+  '</ul>'+
+  '<hr class="divider"><dl class="kv"><dt>Total crew fees</dt><dd><strong>'+money(ch.crew.filter(cc=>cc.status!=="declined"&&cc.status!=="lapsed").reduce((s,cc)=>s+cc.feeCents,0))+'</strong></dd><dt>Guest</dt><dd>'+esc(ch.guestName)+'</dd><dt>Charter ref</dt><dd>'+ch.id.toUpperCase()+'</dd></dl>'+
+  '<p class="gratuity" style="margin-top:.8rem">'+GRATUITY_TEXT+'</p></div></div>';
+  const rb = $("#refreshBtn"); if(rb) rb.addEventListener("click", ()=>renderStatus(id));
+  const lb = $("#lapseBtn"); if(lb) lb.addEventListener("click", ()=>{ waiting.forEach(cc=>lapseRequest(ch, cc)); toast("The reply deadline passed — unanswered requests lapsed and are treated as declines."); renderStatus(id); });
+  const cb = $("#cancelBtn"); if(cb) cb.addEventListener("click", ()=>{
+    ch.status = "cancelled";
+    ch.crew.forEach(cc=>{ if(cc.status==="waiting"){ cc.status="declined"; cc.respondedAt="Charter cancelled by guest"; } });
+    logEvent(ch.id, "guest-cancelled", "Guest", "Guest cancelled the charter. All holds released; crew emailed.");
+    ch.crew.forEach(cc=>{ const c=crewById(cc.crewId); sendEmail(c.email, "charter-cancelled", "Charter cancelled by the guest — "+boat.name+", "+fmtDateShort(ch.date),
+      '<p>Hi '+esc(c.firstName)+',</p><p>The guest has cancelled the charter on <strong>'+esc(boat.name)+'</strong>, '+fmtDate(ch.date)+'. Your held time has been released.</p>', ch.id, []); });
+    toast("Charter cancelled."); renderStatus(id);
+  });
+}
+
+/* ============================ J · Agreement pages ============================ */
+function renderAgreement(id){
+  if(id==="example"){
+    const ch = { id:"example", boatId:"boat-1", date:"2026-12-20", start:600, hours:4, guests:6, guestName:"Example Guest",
+      crew:[{ crewId:"c-marcus", feeCents:38000, status:"accepted" },{ crewId:"c-sofia", feeCents:18000, status:"accepted" }] };
+    app.innerHTML = pageHead("Crew Agreement · example", "Example Crew Agreement",
+      "A watermarked sample, filled with example details, so owners and crew can see exactly what gets signed. The live agreement is generated as a PDF from the stored charter record.")+
+    '<div class="noprint" style="max-width:820px;margin:0 auto 1rem;display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-navy" id="dlExample">Download this example</button><a class="btn btn-ghost" href="#/vessel">See a live charter flow</a></div>'+
+    agreementHTML(ch, { example:true, phones:true });
+    $("#dlExample").addEventListener("click", ()=>downloadAgreement(ch, true));
+    return;
+  }
+  const ch = DB.charters.find(c=>c.id===id);
+  if(!ch){ app.innerHTML = '<div class="center-narrow"><div class="card formcard"><h2>Agreement not found</h2><p class="sub">Agreements are issued when a charter is confirmed. If your crew have not all accepted yet, there is no agreement yet — check your <a href="#/inbox">email</a> or status page.</p></div></div>'; return; }
+  if(ch.status!=="confirmed"){ app.innerHTML = '<div class="center-narrow"><div class="card formcard"><h2>No agreement yet</h2><p class="sub">This charter is not confirmed, so no agreement PDF exists. Agreements are only generated once every chosen crew member has accepted.</p><a class="btn btn-primary" href="#/status/'+ch.id+'">Open the status page</a></div></div>'; return; }
+  app.innerHTML = pageHead("Crew Agreement · PDF", "Crew Agreement — "+boatById(ch.boatId).name+", "+fmtDateShort(ch.date),
+    "Rendered from the stored charter record ("+ch.id.toUpperCase()+", template "+esc(ch.templateVersion)+"). It lists every crew member on the boat, marks only the chosen crew as selected, and shows phone numbers for the selected crew only. A rate changed after confirmation never changes this document.")+
+  '<div class="noprint" style="max-width:820px;margin:0 auto 1rem;display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-navy" id="dlPdf">Download the agreement (.html)</button><a class="btn btn-ghost" href="#/status/'+ch.id+'">Back to the status page</a></div>'+
+  agreementHTML(ch, { phones:true });
+  $("#dlPdf").addEventListener("click", ()=>downloadAgreement(ch, false));
+}
+function downloadAgreement(ch, example){
+  const html = '<!doctype html><html><head><meta charset="utf-8"><title>Crew Agreement '+ch.id.toUpperCase()+'</title><style>body{font-family:Georgia,serif;margin:2rem;color:#1c2b33}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:.4rem;text-align:left}.sigline{border-bottom:1.5px solid #44545c;height:2.2rem;margin-top:1.4rem}</style></head><body>'+
+    agreementHTML(ch, { example:example, phones:true }).replace(/class="pdfsheet"/,'').replace(/<div class="watermark">/g,'<div style="text-align:center;color:#b3362b;font-weight:bold;letter-spacing:.2em">') +
+    '</body></html>';
+  const blob = new Blob([html], { type:"text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "chartercrew-agreement-"+ch.id+".html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast("Agreement downloaded — in the live build this is a server-generated PDF.");
+}
+
+/* ============================ Inbox (simulated email) ============================ */
+function renderInbox(){
+  const list = DB.emails.map(m=>'<a href="#/mail/'+m.id+'" class="'+(route.params.get("open")===m.id?"on":"")+'"><span class="subj">'+esc(m.subject)+'</span><br><span class="from">To: '+esc(m.to)+' · '+esc(m.sentAt)+(m.read?"":" · <strong>new</strong>")+'</span></a>').join("");
+  app.innerHTML = pageHead("Prototype inbox", "Every email the pilot sends",
+    "There is no mail server in the prototype — every email the system “sends” lands here and is also written to the admin email log. Open a request email to use its real Accept / Decline links.")+
+  '<div class="inbox"><div class="card maillist">'+(list || '<p class="empty">No emails yet. Send a charter request from the Vessel Page.</p>')+'</div>'+
+  '<div class="card mailview"><p class="empty">Choose an email on the left to read it.<br><span class="small">Request emails contain the single-use Accept / Decline links the crew use — no sign-in needed.</span></p></div></div>';
+}
+function renderMail(id){
+  const m = DB.emails.find(x=>x.id===id);
+  if(!m){ go("#/inbox"); return; }
+  m.read = true; updateMailBadge();
+  const list = DB.emails.map(x=>'<a href="#/mail/'+x.id+'" class="'+(x.id===id?"on":"")+'"><span class="subj">'+esc(x.subject)+'</span><br><span class="from">To: '+esc(x.to)+' · '+esc(x.sentAt)+'</span></a>').join("");
+  app.innerHTML = pageHead("Prototype inbox", "Email", "")+
+  '<div class="inbox"><div class="card maillist">'+list+'</div>'+
+  '<div class="card mailview"><p class="small muted">To: '+esc(m.to)+' · '+esc(m.sentAt)+' · Type: '+esc(m.type)+'</p>'+
+  '<h2 style="margin:.4rem 0 1rem">'+esc(m.subject)+'</h2><div class="mailbody">'+m.bodyHtml+'</div>'+
+  (m.links.length ? '<div class="mailbtns">'+m.links.map(l=>'<a class="btn '+(l.label.startsWith("Decline")?"btn-danger":"btn-primary")+'" href="'+l.hash+'">'+esc(l.label)+'</a>').join("")+'</div>' : '')+
+  (m.type==="agreement-pdf" ? '<p class="small muted">Attachment: crew-agreement-'+esc(m.charterId||"")+'.pdf (in the prototype, open it from the button above)</p>' : '')+
+  '<p class="small" style="margin-top:1rem"><a href="#/inbox">← All emails</a></p></div></div>';
+}
+
+/* ============================ K · Admin ============================ */
+function adminShell(active, inner){
+  return '<div class="dash"><aside class="card sidenav">'+
+    '<div class="who"><strong>Tiff H.</strong><br><span class="small muted">Admin · tiff@chartercrew.test</span></div>'+
+    '<a href="#/admin/charters" class="'+(active==="charters"?"on":"")+'">Charters &amp; records</a>'+
+    '<a href="#/admin/people" class="'+(active==="people"?"on":"")+'">People &amp; boats</a>'+
+    '<a href="#/admin/emails" class="'+(active==="emails"?"on":"")+'">Email log</a>'+
+    '<a href="#/admin/settings" class="'+(active==="settings"?"on":"")+'">Settings</a>'+
+  '</aside><div>'+inner+'</div></div>';
+}
+function renderAdminCharters(){
+  const rows = DB.charters.length ? DB.charters.map(ch=>{
+    const boat = boatById(ch.boatId);
+    return '<tr><td><a href="#/admin/charter/'+ch.id+'"><strong>'+ch.id.toUpperCase()+'</strong></a><br><span class="tiny muted">'+esc(ch.createdAt)+'</span></td>'+
+    '<td>'+esc(boat.name)+'<br><span class="small muted">'+fmtDateShort(ch.date)+' · '+fmtTime(ch.start)+'</span></td>'+
+    '<td>'+esc(ch.guestName)+'<br><span class="small muted">'+esc(ch.guestEmail)+'</span></td>'+
+    '<td>'+ch.crew.map(cc=>esc(publicName(crewById(cc.crewId)))).join(", ")+'</td>'+
+    '<td>'+money(ch.crew.reduce((s,cc)=>s+cc.feeCents,0))+'</td><td>'+statusPill(ch.status)+'</td></tr>';
+  }).join("") : '<tr><td colspan="6" class="muted">No charters yet in this session. Complete the guest flow from the Vessel Page and the record appears here.</td></tr>';
+  const inner = '<div class="statgrid">'+
+    '<div class="card stat"><div class="num">'+DB.charters.length+'</div><div class="cap">Charters</div></div>'+
+    '<div class="card stat"><div class="num">'+DB.charters.filter(c=>c.status==="confirmed").length+'</div><div class="cap">Confirmed</div></div>'+
+    '<div class="card stat"><div class="num">'+DB.charters.filter(c=>c.status==="awaiting-replies").length+'</div><div class="cap">Awaiting replies</div></div>'+
+    '<div class="card stat"><div class="num">'+DB.emails.length+'</div><div class="cap">Emails logged</div></div></div>'+
+  '<div class="card formcard"><h2>Charters &amp; records</h2><p class="sub">Every charter record is append-only. Records can be opened and read — there is no edit or delete anywhere in admin, by design (K-2).</p>'+
+  '<div class="tablewrap"><table><thead><tr><th>Ref</th><th>Boat / when</th><th>Guest</th><th>Crew chosen</th><th>Fees</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  app.innerHTML = adminShell("charters", inner);
+}
+function renderAdminCharter(id){
+  const ch = DB.charters.find(c=>c.id===id);
+  if(!ch){ go("#/admin/charters"); return; }
+  const boat = boatById(ch.boatId);
+  const mails = DB.emails.filter(m=>m.charterId===id);
+  const inner =
+  '<p class="small" style="margin-bottom:.8rem"><a href="#/admin/charters">← All charters</a></p>'+
+  '<div class="card formcard"><h2>Charter '+ch.id.toUpperCase()+' — '+statusPill(ch.status)+'</h2>'+
+  '<p class="sub">Read-only record. Selection, confirmation and reply records are stored exactly as they happened and cannot be edited or deleted — including by admin.</p>'+
+  '<dl class="kv"><dt>Boat</dt><dd>'+esc(boat.name)+' (chartercrew.com/'+esc(boat.slug)+')</dd>'+
+  '<dt>When</dt><dd>'+fmtDate(ch.date)+', '+fmtTime(ch.start)+' – '+fmtTime(ch.start+ch.hours*60)+' ET · '+ch.guests+' guests</dd>'+
+  '<dt>Guest</dt><dd>'+esc(ch.guestName)+' · '+esc(ch.guestEmail)+' · '+esc(ch.guestMobile)+'</dd>'+
+  '<dt>Created</dt><dd>'+esc(ch.createdAt)+'</dd>'+
+  '<dt>Agreement template</dt><dd>'+esc(ch.templateVersion)+'</dd>'+
+  '<dt>Terms agreed</dt><dd class="small">'+esc(ch.wording ? ch.wording.terms : "")+'</dd></dl>'+
+  '<hr class="divider"><h3>Selection record — crew shown to the guest, in order (snapshot)</h3>'+
+  '<div class="tablewrap"><table><thead><tr><th>#</th><th>Crew</th><th>Shown as</th><th>Reason code</th></tr></thead><tbody>'+
+  (ch.shownCrew||[]).map(s=>{ const c=crewById(s.crewId); return '<tr><td>'+s.position+'</td><td>'+esc(c?publicName(c):s.crewId)+'</td><td>'+(s.available?"Available":"Unavailable — greyed, listed last")+'</td><td>'+esc(s.reasonCode)+'</td></tr>'; }).join("")+
+  '</tbody></table></div>'+
+  '<hr class="divider"><h3>Confirmation &amp; reply records</h3>'+
+  '<div class="tablewrap"><table><thead><tr><th>Crew</th><th>Fee on record</th><th>Reply</th><th>Responded</th></tr></thead><tbody>'+
+  ch.crew.map(cc=>{ const c=crewById(cc.crewId); return '<tr><td>'+esc(publicName(c))+'</td><td>'+money(cc.feeCents)+'</td><td>'+crewStatusPill(cc.status)+'</td><td>'+esc(cc.respondedAt||"—")+'</td></tr>'; }).join("")+
+  '</tbody></table></div>'+
+  '<hr class="divider"><h3>Event log (append-only)</h3><ul class="timeline">'+
+  ch.events.map(ev=>'<li><span class="dot"></span><span><strong>'+esc(ev.type)+'</strong> · '+esc(ev.actor)+' — '+esc(ev.detail)+'</span><span class="when">'+esc(ev.at)+'</span></li>').join("")+'</ul>'+
+  '<hr class="divider"><h3>Emails sent for this charter</h3>'+
+  (mails.length ? '<div class="tablewrap"><table><thead><tr><th>To</th><th>Type</th><th>Subject</th><th>Sent</th><th>Status</th></tr></thead><tbody>'+mails.map(m=>'<tr><td>'+esc(m.to)+'</td><td>'+esc(m.type)+'</td><td><a href="#/mail/'+m.id+'">'+esc(m.subject)+'</a></td><td>'+esc(m.sentAt)+'</td><td><span class="pill pill-ok">'+esc(m.status)+'</span></td></tr>').join("")+'</tbody></table></div>' : '<p class="small muted">No emails recorded.</p>')+
+  (ch.status==="confirmed" ? '<hr class="divider"><a class="btn btn-navy" href="#/agreement/'+ch.id+'">Open the agreement PDF</a> <button class="btn btn-ghost" id="resendBtn">Resend agreement email</button>' : '')+
+  '</div>';
+  app.innerHTML = adminShell("charters", inner);
+  const rs = $("#resendBtn");
+  if(rs) rs.addEventListener("click", ()=>{
+    sendEmail(ch.guestEmail, "agreement-pdf", "Resent: your charter agreement — "+boat.name+", "+fmtDateShort(ch.date),
+      '<p>Hi '+esc(ch.guestName.split(" ")[0])+',</p><p>As requested, here is a fresh copy of your Crew Agreement PDF for <strong>'+esc(boat.name)+'</strong>, '+fmtDate(ch.date)+'.</p>',
+      ch.id, [ { label:"View / download the agreement PDF", hash:"#/agreement/"+ch.id } ]);
+    logEvent(ch.id, "agreement-resent", "Admin", "Admin resent the agreement email to the guest.");
+    toast("Agreement email resent to "+ch.guestEmail+".");
+  });
+}
+function renderAdminPeople(){
+  const boatRows = DB.boats.map(b=>'<tr><td><strong>'+esc(b.name)+'</strong><br><span class="small muted">chartercrew.com/'+esc(b.slug)+'</span></td><td>Grif H.</td><td>'+esc(b.city)+', '+esc(b.state)+'</td><td><span class="pill pill-ok">'+esc(b.status)+'</span></td><td><a href="#/vessel">Vessel Page</a></td></tr>').join("");
+  const crewRows = DB.crew.map(c=>'<tr><td><strong>'+esc(c.legalName)+'</strong><br><span class="small muted">Public: '+esc(publicName(c))+' · chartercrew.com/'+esc(c.slug)+'</span></td><td>'+(c.role==="captain"?"Captain":"Stewardess")+'</td><td>'+money(c.rateCents)+'/h · min '+c.minHours+' h</td><td>'+(c.role==="captain" ? esc(c.licenceType)+'<br>'+(c.licenceVerified?'<span class="pill pill-ok">Licence verified</span>':'<span class="pill pill-warn">Not verified</span>')+' <button class="btn btn-ghost btn-sm" data-verify="'+c.id+'">'+(c.licenceVerified?"Remove verification":"Mark verified")+'</button>' : '<span class="muted">—</span>')+'</td><td>'+lastOnlineText(c.lastOnlineMins)+'</td></tr>').join("");
+  const inner = '<div class="card formcard"><h2>Boats</h2><div class="tablewrap"><table><thead><tr><th>Boat</th><th>Owner</th><th>Base</th><th>Status</th><th></th></tr></thead><tbody>'+boatRows+'</tbody></table></div></div>'+
+  '<div class="card formcard" style="margin-top:1.1rem"><h2>Crew profiles</h2><p class="sub">Admin sees legal names; public pages never do. The “Licence verified” badge is an admin-only action (a “Should” item, D-12).</p><div class="tablewrap"><table><thead><tr><th>Crew member</th><th>Role</th><th>Rate</th><th>Licence</th><th>Last online</th></tr></thead><tbody>'+crewRows+'</tbody></table></div></div>';
+  app.innerHTML = adminShell("people", inner);
+  $$("[data-verify]").forEach(btn=>btn.addEventListener("click", ()=>{
+    const c = crewById(btn.getAttribute("data-verify"));
+    c.licenceVerified = !c.licenceVerified;
+    toast(publicName(c)+" licence "+(c.licenceVerified?"marked verified.":"verification removed."));
+    renderAdminPeople();
+  }));
+}
+function renderAdminEmails(){
+  const rows = DB.emails.length ? DB.emails.map(m=>'<tr><td>'+esc(m.to)+'</td><td>'+esc(m.type)+'</td><td><a href="#/mail/'+m.id+'">'+esc(m.subject)+'</a></td><td>'+esc(m.sentAt)+'</td><td>'+(m.charterId? '<a href="#/admin/charter/'+m.charterId+'">'+m.charterId.toUpperCase()+'</a>' : "—")+'</td><td><span class="pill pill-ok">'+esc(m.status)+'</span></td></tr>').join("") : '<tr><td colspan="6" class="muted">No emails sent yet in this session.</td></tr>';
+  const inner = '<div class="card formcard"><h2>Email log</h2><p class="sub">Every send is logged (recipient, type, subject, status). In the live build these go out over SMTP via the transactional provider; in the prototype they also appear in the <a href="#/inbox">inbox</a>.</p>'+
+  '<div class="tablewrap"><table><thead><tr><th>Recipient</th><th>Type</th><th>Subject</th><th>Sent</th><th>Charter</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  app.innerHTML = adminShell("emails", inner);
+}
+function renderAdminSettings(){
+  const s = DB.settings;
+  const inner = '<div class="card formcard"><h2>Pilot settings</h2><p class="sub">Settings an admin can change. Legal wording is <strong>not</strong> editable here — the agreement and confirmation wording live in one template file in the code, with the version stored on each charter (per the plan’s decision on G-5 / J-8).</p>'+
+  '<form id="setform"><div class="frow"><div class="field"><label>Reply limit (hours)</label><input type="number" id="s-reply" value="'+s.replyLimitHours+'" min="1" max="72" /><p class="hint">How long crew have to answer a request before it lapses.</p></div>'+
+  '<div class="field"><label>Reply limit when the charter starts within 2 days (hours)</label><input type="number" id="s-replynear" value="'+s.replyLimitNearHours+'" min="1" max="48" /></div></div>'+
+  '<div class="field"><label>Default crew cap per boat</label><input type="number" id="s-cap" value="'+s.crewCapDefault+'" min="1" max="30" /></div>'+
+  '<div class="field"><label>Reserved words (one per line)</label><textarea id="s-reserved" style="min-height:9rem">'+esc(s.reservedWords.join("\n"))+'</textarea><p class="hint">These can never be used as a boat or crew page address. The live Check on the set-up screens uses this list.</p></div>'+
+  '<button class="btn btn-primary" type="submit">Save settings</button></form>'+
+  '<hr class="divider"><h3>Fixed pilot facts</h3><dl class="kv"><dt>Agreement template</dt><dd>'+AGREEMENT_VERSION+'</dd><dt>Indexing</dt><dd>Pilot site is noindex, nofollow (A-6)</dd><dt>Payments</dt><dd>None anywhere in the pilot</dd><dt>Public sign-up</dt><dd>Off — invitation only</dd></dl></div>';
+  app.innerHTML = adminShell("settings", inner);
+  $("#setform").addEventListener("submit", e=>{
+    e.preventDefault();
+    s.replyLimitHours = Math.max(1, Number($("#s-reply").value)||24);
+    s.replyLimitNearHours = Math.max(1, Number($("#s-replynear").value)||6);
+    s.crewCapDefault = Math.max(1, Number($("#s-cap").value)||10);
+    s.reservedWords = $("#s-reserved").value.split("\n").map(x=>x.trim().toLowerCase()).filter(Boolean);
+    RESERVED.length = 0; s.reservedWords.forEach(w=>RESERVED.push(w));
+    toast("Settings saved. The address Check now uses the updated reserved-word list.");
+    renderAdminSettings();
+  });
+}
+
+/* ============================ Main render ============================ */
+function render(){
+  route = parseRoute();
+  const p = route.path;
+  document.body.classList.remove("has-mobilebar");
+  window.scrollTo(0,0);
+  if(p==="/"){ renderHome(); }
+  else if(p==="/login"){ renderLogin(); }
+  else if(p==="/forgot"){ renderForgot(); }
+  else if(p==="/reset"){ renderReset(); }
+  else if(p.startsWith("/invite/")){ renderInvite(p.split("/")[2]); }
+  else if(p==="/owner/boat"){ renderOwnerBoat(); }
+  else if(p==="/owner/crew"){ renderOwnerCrew(); }
+  else if(p==="/crew/setup"){ renderCrewSetup(); }
+  else if(p.startsWith("/crew/")){ renderCrewPage(p.split("/")[2]); }
+  else if(p==="/vessel"){
+    if(route.params.get("replace")){ /* handled below */ }
+    vesselState = vesselStateFromParams(route.params);
+    renderVesselPage();
+  }
+  else if(p.startsWith("/replace/")){
+    const ch = DB.charters.find(c=>c.id===p.split("/")[2]);
+    if(!ch){ go("#/vessel"); return; }
+    vesselState = defaultVesselState();
+    vesselState.date = ch.date; vesselState.start = ch.start; vesselState.hours = ch.hours; vesselState.guests = ch.guests;
+    vesselState.replaceCharterId = ch.id;
+    vesselState.locked = ch.crew.filter(cc=>cc.status==="accepted").map(cc=>cc.crewId);
+    const engaged = ch.crew.filter(cc=>cc.status==="accepted"||cc.status==="waiting");
+    vesselState.selected.captain = (engaged.find(cc=>crewById(cc.crewId).role==="captain")||{}).crewId || null;
+    vesselState.selected.stewardess = engaged.filter(cc=>crewById(cc.crewId).role==="stewardess").map(cc=>cc.crewId);
+    renderVesselPage();
+  }
+  else if(p==="/book/details"){ renderGuestDetails(); }
+  else if(p==="/book/draft"){ renderDraft(); }
+  else if(p.startsWith("/book/confirmed/")){ renderConfirmed(p.split("/")[3]); }
+  else if(p.startsWith("/status/")){ renderStatus(p.split("/")[2]); }
+  else if(p.startsWith("/reply/")){ const parts=p.split("/"); renderReply(parts[2], parts[3]); }
+  else if(p.startsWith("/agreement/")){ renderAgreement(p.split("/")[2]); }
+  else if(p==="/inbox"){ renderInbox(); }
+  else if(p.startsWith("/mail/")){ renderMail(p.split("/")[2]); }
+  else if(p==="/admin/charters"){ renderAdminCharters(); }
+  else if(p.startsWith("/admin/charter/")){ renderAdminCharter(p.split("/")[3]); }
+  else if(p==="/admin/people"){ renderAdminPeople(); }
+  else if(p==="/admin/emails"){ renderAdminEmails(); }
+  else if(p==="/admin/settings"){ renderAdminSettings(); }
+  else if(p==="/account"){ renderLogin(); }
+  else { app.innerHTML = '<div class="empty card"><h2>Page not found</h2><p>That address does not exist in the prototype.</p><p style="margin-top:.8rem"><a class="btn btn-ghost" href="#/">Prototype home</a></p></div>'; }
+  syncShell();
+}
+syncShell();
+render();
+</script>
+</body>
+</html>
